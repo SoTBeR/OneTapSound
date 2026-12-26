@@ -1,0 +1,74 @@
+# OneTapSound
+
+> Minimalist Android utility (Android 9+ / API 28–37, ColorOS / OPPO Reno 8T) that restores a saved phone sound, display, and system feedback profile with a single tap. Offline-first (no `INTERNET` permission). Settings are hidden behind a secret gesture (short tap, then continuous 9-second hold within 3 seconds).
+
+## Core Agent & Project Documentation
+
+- [AGENTS.md](AGENTS.md): Canonical instructions, security invariants, coding rules, pinned stack constraints, and Git workflow for all AI agents.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): RAG-friendly reference covering layers, state machines, Android/ColorOS compatibility, security, signing, and CI/CD.
+- [docs/PLAN.md](docs/PLAN.md): Live handoff status, development milestones, and Architectural Decision Records (ADRs).
+- [README.md](README.md): English project overview, features, build instructions, and signing guide.
+- [README.ru.md](README.ru.md): Russian project overview, features, build instructions, and signing guide.
+
+## Build, Manifest & CI/CD
+
+- [app/build.gradle.kts](app/build.gradle.kts): Android app config, `BuildConfig`, R8 release optimization, and CI/local signing precedence.
+- [gradle/libs.versions.toml](gradle/libs.versions.toml): Version catalog (AGP 9.3.3, Kotlin 2.2.10, Hilt 2.61, Navigation 3, DataStore 1.3.0, pinned `kotlinx-serialization-json` 1.9.0).
+- [app/src/main/AndroidManifest.xml](app/src/main/AndroidManifest.xml): Minimal permissions (`ACCESS_NOTIFICATION_POLICY`, `WRITE_SETTINGS`), `<queries>`, and backup/cleartext hardening.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): CI pipeline (Gitleaks secret scan, unit tests, Android lint, debug/release builds).
+- [.github/workflows/release.yml](.github/workflows/release.yml): Automated SemVer tag release pipeline with optional APK signing and SHA-256 checksums.
+
+## Domain Layer
+
+- [app/src/main/java/ru/sotber/onetapsound/domain/model/SoundProfile.kt](app/src/main/java/ru/sotber/onetapsound/domain/model/SoundProfile.kt): Aggregate root model for the configurable sound, display, and feedback profile.
+- [app/src/main/java/ru/sotber/onetapsound/domain/model/DisplaySettings.kt](app/src/main/java/ru/sotber/onetapsound/domain/model/DisplaySettings.kt): Display settings model with `MIN_SAFE_BRIGHTNESS_PERCENT = 5`.
+- [app/src/main/java/ru/sotber/onetapsound/domain/model/ApplyProfileResult.kt](app/src/main/java/ru/sotber/onetapsound/domain/model/ApplyProfileResult.kt): Sealed result hierarchy (`Success`, `PartialSuccess`, `NoEnabledSections`, `Failure`).
+- [app/src/main/java/ru/sotber/onetapsound/domain/model/ButtonLabelSanitizer.kt](app/src/main/java/ru/sotber/onetapsound/domain/model/ButtonLabelSanitizer.kt): Input sanitizer enforcing control-char stripping and 40-char cap.
+- [app/src/main/java/ru/sotber/onetapsound/domain/usecase/ApplySoundProfileUseCase.kt](app/src/main/java/ru/sotber/onetapsound/domain/usecase/ApplySoundProfileUseCase.kt): Core apply pipeline with strict `DND Off → Ringer → Volumes (SYSTEM→NOTIFICATION→RING) → Display/Feedback → DND On` order.
+- [app/src/main/java/ru/sotber/onetapsound/domain/usecase/CaptureCurrentDeviceProfileUseCase.kt](app/src/main/java/ru/sotber/onetapsound/domain/usecase/CaptureCurrentDeviceProfileUseCase.kt): Reads current device settings into the saved profile.
+- [app/src/main/java/ru/sotber/onetapsound/domain/usecase/SecretTapDetector.kt](app/src/main/java/ru/sotber/onetapsound/domain/usecase/SecretTapDetector.kt): Thread-safe secret gesture detector (`HOLD_START_WINDOW_MS = 3_000L`, `REQUIRED_HOLD_DURATION_MS = 9_000L`).
+- [app/src/main/java/ru/sotber/onetapsound/domain/usecase/VolumePercentMapper.kt](app/src/main/java/ru/sotber/onetapsound/domain/usecase/VolumePercentMapper.kt): Pure scaling between percentages, stream steps, and raw brightness bounds.
+
+## Data & Dependency Injection
+
+- [app/src/main/java/ru/sotber/onetapsound/data/system/AndroidSystemSettingsGateway.kt](app/src/main/java/ru/sotber/onetapsound/data/system/AndroidSystemSettingsGateway.kt): Android 9–16+ / ColorOS gateway for AudioManager, NotificationManager, and Settings.System.
+- [app/src/main/java/ru/sotber/onetapsound/data/system/AndroidSystemPermissionChecker.kt](app/src/main/java/ru/sotber/onetapsound/data/system/AndroidSystemPermissionChecker.kt): Checks DND policy access and `WRITE_SETTINGS` permission state.
+- [app/src/main/java/ru/sotber/onetapsound/data/system/SystemSettingsIntentFactory.kt](app/src/main/java/ru/sotber/onetapsound/data/system/SystemSettingsIntentFactory.kt): Safe system settings Intent builders with ColorOS/Android 9 fallbacks.
+- [app/src/main/java/ru/sotber/onetapsound/data/preferences/SoundProfileRepositoryImpl.kt](app/src/main/java/ru/sotber/onetapsound/data/preferences/SoundProfileRepositoryImpl.kt): Jetpack DataStore Preferences persistence for `SoundProfile`.
+- [app/src/main/java/ru/sotber/onetapsound/data/preferences/UserPreferencesRepository.kt](app/src/main/java/ru/sotber/onetapsound/data/preferences/UserPreferencesRepository.kt): DataStore persistence for app theme and sanitized primary button label.
+- [app/src/main/java/ru/sotber/onetapsound/data/preferences/AppTheme.kt](app/src/main/java/ru/sotber/onetapsound/data/preferences/AppTheme.kt): Theme enum (`SYSTEM`, `LIGHT`, `DARK`, `MONOCHROME`).
+- [app/src/main/java/ru/sotber/onetapsound/di/AppModule.kt](app/src/main/java/ru/sotber/onetapsound/di/AppModule.kt): Hilt bindings for repositories, system managers, dispatchers, and `SecretTapDetector`.
+
+## Navigation & UI Layer
+
+- [app/src/main/java/ru/sotber/onetapsound/MainActivity.kt](app/src/main/java/ru/sotber/onetapsound/MainActivity.kt): Single Activity entry point with SplashScreen, theme loading, and adaptive Edge-to-Edge.
+- [app/src/main/java/ru/sotber/onetapsound/navigation/AppRoute.kt](app/src/main/java/ru/sotber/onetapsound/navigation/AppRoute.kt): Type-safe serializable Navigation 3 route definitions.
+- [app/src/main/java/ru/sotber/onetapsound/navigation/AppRoot.kt](app/src/main/java/ru/sotber/onetapsound/navigation/AppRoot.kt): Navigation 3 host graph connecting Home and Secret Settings screens.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/home/HomeViewModel.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/home/HomeViewModel.kt): Home state holder handling tap debounce, profile apply coroutine, and 9-second secret hold timer.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/home/views/HomeContentView.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/home/views/HomeContentView.kt): Minimalist stateless home screen layout.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/home/components/PrimaryActionButton.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/home/components/PrimaryActionButton.kt): Circular primary button with gesture absorption (`onLongPress`) and spring animations.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/SecretSettingsViewModel.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/SecretSettingsViewModel.kt): Secret settings state holder with auto-save, test apply, capture, and reset actions.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/views/SecretSettingsContentView.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/views/SecretSettingsContentView.kt): Settings layout with confirmation dialogs, permission cards, profile sections, and footer.
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/components/PermissionsCard.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/components/PermissionsCard.kt): `MissingPermissionsCard` (top) and `GrantedPermissionsCard` (bottom).
+- [app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/components/PoweredBySappFooter.kt](app/src/main/java/ru/sotber/onetapsound/ui/screens/settings/components/PoweredBySappFooter.kt): App version label (`BuildConfig`) above isolated animated `MetallicSappLabel`.
+- [app/src/main/java/ru/sotber/onetapsound/ui/components/PlatformHaptics.kt](app/src/main/java/ru/sotber/onetapsound/ui/components/PlatformHaptics.kt): API-adaptive haptic feedback (`CONFIRM`/`REJECT` on API 30+, safe fallback on API 28–29).
+- [app/src/main/java/ru/sotber/onetapsound/ui/theme/Theme.kt](app/src/main/java/ru/sotber/onetapsound/ui/theme/Theme.kt): Material 3 theme setup including light, dark, and monochrome schemes.
+- [app/src/main/java/ru/sotber/onetapsound/ui/theme/Color.kt](app/src/main/java/ru/sotber/onetapsound/ui/theme/Color.kt): Design system color palettes.
+- [app/src/main/java/ru/sotber/onetapsound/ui/theme/Spacing.kt](app/src/main/java/ru/sotber/onetapsound/ui/theme/Spacing.kt): CompositionLocal spacing tokens.
+- [app/src/main/java/ru/sotber/onetapsound/ui/theme/Type.kt](app/src/main/java/ru/sotber/onetapsound/ui/theme/Type.kt): Typography tokens using bundled offline Inter v21 fonts.
+
+## Localization Resources
+
+- [app/src/main/res/values/strings.xml](app/src/main/res/values/strings.xml): English UI strings and accessibility descriptions.
+- [app/src/main/res/values-ru/strings.xml](app/src/main/res/values-ru/strings.xml): Russian UI strings and accessibility descriptions.
+
+## Unit Tests
+
+- [app/src/test/java/ru/sotber/onetapsound/testing/TestFakes.kt](app/src/test/java/ru/sotber/onetapsound/testing/TestFakes.kt): Deterministic fakes for domain and ViewModel unit tests.
+- [app/src/test/java/ru/sotber/onetapsound/domain/model/ButtonLabelSanitizerTest.kt](app/src/test/java/ru/sotber/onetapsound/domain/model/ButtonLabelSanitizerTest.kt): Unit tests for button label sanitization.
+- [app/src/test/java/ru/sotber/onetapsound/domain/usecase/ApplySoundProfileUseCaseTest.kt](app/src/test/java/ru/sotber/onetapsound/domain/usecase/ApplySoundProfileUseCaseTest.kt): Unit tests for profile apply order, stream aliasing, and permission checks.
+- [app/src/test/java/ru/sotber/onetapsound/domain/usecase/CaptureCurrentDeviceProfileUseCaseTest.kt](app/src/test/java/ru/sotber/onetapsound/domain/usecase/CaptureCurrentDeviceProfileUseCaseTest.kt): Unit tests for device settings capture merging.
+- [app/src/test/java/ru/sotber/onetapsound/domain/usecase/SecretTapDetectorTest.kt](app/src/test/java/ru/sotber/onetapsound/domain/usecase/SecretTapDetectorTest.kt): Unit tests for tap + 9-second hold secret gesture detection.
+- [app/src/test/java/ru/sotber/onetapsound/domain/usecase/VolumePercentMapperTest.kt](app/src/test/java/ru/sotber/onetapsound/domain/usecase/VolumePercentMapperTest.kt): Unit tests for volume and brightness scaling.
+- [app/src/test/java/ru/sotber/onetapsound/ui/screens/home/HomeViewModelTest.kt](app/src/test/java/ru/sotber/onetapsound/ui/screens/home/HomeViewModelTest.kt): Unit tests for HomeViewModel debounce, feedback reset, and secret hold navigation.
+- [app/src/test/java/ru/sotber/onetapsound/ui/screens/settings/SecretSettingsViewModelTest.kt](app/src/test/java/ru/sotber/onetapsound/ui/screens/settings/SecretSettingsViewModelTest.kt): Unit tests for SecretSettingsViewModel auto-save, banners, and actions.
