@@ -1,3 +1,111 @@
 <resources>
     <string name="app_name">OneTapSound</string>
+
+    <!-- Theme -->
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Home screen -->
+    <string name="home_primary_button_default">Restore sound</string>
+    <string name="home_status_applying">Applying settings…</string>
+    <string name="home_status_applied">Settings restored</string>
+    <string name="home_status_partial">Partially applied</string>
+    <string name="home_status_no_sections">All sections are disabled</string>
+    <string name="home_status_error">Could not apply settings</string>
+    <string name="home_cd_restore_action">Restore saved phone settings</string>
+    <string name="home_cd_settings_applied">Settings successfully restored</string>
+
+    <!-- Secret settings screen -->
+    <string name="settings_title">Profile settings</string>
+    <string name="settings_cd_back">Back</string>
+    <string name="settings_cd_reset">Reset profile to defaults</string>
+    <string name="settings_reset_dialog_title">Reset profile?</string>
+    <string name="settings_reset_dialog_text">All sound, display, and system feedback values will be restored to defaults.</string>
+    <string name="settings_action_confirm_reset">Reset</string>
+    <string name="settings_action_cancel">Cancel</string>
+
+    <!-- Permissions card -->
+    <string name="settings_permissions_title">System permissions</string>
+    <string name="settings_permission_dnd_title">Do Not Disturb access</string>
+    <string name="settings_permission_dnd_desc">Required for Silent mode and Do Not Disturb control.</string>
+    <string name="settings_permission_write_title">Modify system settings</string>
+    <string name="settings_permission_write_desc">Required for brightness, timeout, rotation, vibration, and touch sounds.</string>
+    <string name="settings_permission_granted">Granted</string>
+    <string name="settings_permission_open_action">Grant</string>
+    <string name="settings_cd_permission_granted">Permission granted</string>
+    <string name="settings_cd_permission_missing">Permission required</string>
+
+    <!-- Quick actions -->
+    <string name="settings_action_capture_current">Read from phone</string>
+    <string name="settings_action_test_profile">Test profile</string>
+
+    <!-- Banners -->
+    <string name="settings_banner_captured">Current phone settings saved to profile</string>
+    <string name="settings_banner_test_success">Profile applied (%1$d settings)</string>
+    <string name="settings_banner_test_partial">Applied %1$d, skipped %2$d (check permissions)</string>
+    <string name="settings_banner_test_no_sections">Enable at least one section to apply</string>
+    <string name="settings_banner_test_failure">Could not apply any settings</string>
+    <string name="settings_banner_reset_done">Profile reset to defaults</string>
+    <string name="settings_banner_open_settings_failed">Could not open system settings</string>
+
+    <!-- Volume section -->
+    <string name="settings_volume_title">Volume levels</string>
+    <string name="settings_volume_media">Media</string>
+    <string name="settings_volume_ring">Ringtone</string>
+    <string name="settings_volume_notification">Notifications</string>
+    <string name="settings_volume_alarm">Alarm</string>
+    <string name="settings_volume_voice_call">Call earpiece</string>
+    <string name="settings_volume_system">System sounds</string>
+    <string name="settings_volume_percent_value">%1$d%%</string>
+    <string name="settings_volume_silent_hint">Ringtone, notifications, and system volumes are skipped in Vibrate or Silent mode so Android does not switch back to Normal.</string>
+
+    <!-- Ringer mode section -->
+    <string name="settings_ringer_title">Ringer mode</string>
+    <string name="settings_ringer_normal">Sound</string>
+    <string name="settings_ringer_vibrate">Vibrate</string>
+    <string name="settings_ringer_silent">Silent</string>
+
+    <!-- DND section -->
+    <string name="settings_dnd_title">Do Not Disturb</string>
+    <string name="settings_dnd_off">Off</string>
+    <string name="settings_dnd_priority">Priority</string>
+    <string name="settings_dnd_alarms_only">Alarms only</string>
+    <string name="settings_dnd_total_silence">Total silence</string>
+    <string name="settings_dnd_permission_hint">Grant Do Not Disturb access above to apply this section.</string>
+
+    <!-- Display section -->
+    <string name="settings_display_title">Display and brightness</string>
+    <string name="settings_display_auto_brightness">Auto-brightness</string>
+    <string name="settings_display_brightness_level">Manual brightness</string>
+    <string name="settings_display_timeout">Screen timeout</string>
+    <string name="settings_display_auto_rotate">Auto-rotate screen</string>
+    <string name="settings_display_permission_hint">Grant Modify system settings above to apply this section.</string>
+    <string name="settings_timeout_15s">15 s</string>
+    <string name="settings_timeout_30s">30 s</string>
+    <string name="settings_timeout_1m">1 min</string>
+    <string name="settings_timeout_2m">2 min</string>
+    <string name="settings_timeout_5m">5 min</string>
+    <string name="settings_timeout_10m">10 min</string>
+    <string name="settings_timeout_30m">30 min</string>
+
+    <!-- System feedback section -->
+    <string name="settings_feedback_title">Vibration and system sounds</string>
+    <string name="settings_feedback_vibrate_ring">Vibrate when ringing</string>
+    <string name="settings_feedback_haptic">Touch feedback</string>
+    <string name="settings_feedback_touch_sounds">Touch sounds</string>
+    <string name="settings_feedback_lock_sounds">Screen lock sound</string>
+    <string name="settings_feedback_permission_hint">Grant Modify system settings above to apply this section.</string>
+
+    <!-- Appearance section -->
+    <string name="settings_appearance_title">Appearance and main button</string>
+    <string name="settings_appearance_theme_label">App theme</string>
+    <string name="settings_appearance_button_label">Main button text</string>
+    <string name="settings_appearance_button_placeholder">Restore sound</string>
+    <string name="settings_appearance_counter">%1$d/%2$d</string>
+
+    <!-- Accessibility -->
+    <string name="settings_cd_section_toggle">Toggle section %1$s</string>
+    <string name="settings_cd_warning_icon">Warning</string>
+    <string name="settings_cd_dismiss_banner">Dismiss message</string>
 </resources>
