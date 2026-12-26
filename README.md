@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/app-icon.svg" width="128" height="128" alt="OneTapSound" />
+</p>
+
 # OneTapSound
 
 **English** | [Русский](README.ru.md)
