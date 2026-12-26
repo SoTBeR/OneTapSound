@@ -6,7 +6,7 @@
 
 - **Активный этап**: MVP v1.0.0 **завершён** (готово к ручному тестированию на OPPO Reno 8T)
 - **Активная ветка**: `dev` (ветка `feat/mvp-core` влита через `--no-ff`)
-- **Последнее выполненное**: скачаны 13 официальных иконок Material Symbols Rounded и 4 веса шрифта Inter v21, реализованы `HomeScreen`, `SecretSettingsScreen`, `AppRoot` (Navigation 3), `MainActivity` (`SplashScreen` + адаптивный Edge-to-Edge), пройдены `testDebugUnitTest`, `assembleDebug`, `assembleRelease` (R8) и `lintDebug` (0 ошибок)
+- **Последнее выполненное**: выполнена сквозная проверка на эмуляторе `emulator-5554` (Android 13, API 33), исправлены порядок алиасированных потоков (`SYSTEM → NOTIFICATION → RING`) и защищённый ключ `lockscreen_sounds_enabled`, повторно подтверждён зелёный результат `Settings restored` / `Profile applied (14 settings)`
 - **Следующий шаг**: ручная проверка на OPPO Reno 8T (ColorOS, Android 13+); после подтверждения — релиз `dev` → `main` (`v1.0.0`)
 - **Блокеры / открытые вопросы**: нет
 - **Обновлено**: 2026-12-26
@@ -82,3 +82,5 @@
 | 2026-12-26 | Строгий порядок применения: `DND Off` → `RingerMode` → `Volumes` (защита `VIBRATE`/`SILENT`) → `Display/Feedback` → `DND On` | Исключает сброс беззвучного режима и игнорирование громкости на ColorOS |
 | 2026-12-26 | Автоопределение `config_screenBrightnessSettingMaximum` с fallback `255` и порогом `5%` | На OPPO ColorOS максимум яркости бывает `1023`/`2047`/`4095`; порог `5%` не даёт погасить экран |
 | 2026-12-26 | `<queries>` для системных экранов настроек и строгий запрет бэкапа в `data_extraction_rules.xml` / `backup_rules.xml` | Корректный `resolveActivity()` на Android 11+ (включая OPPO ColorOS) и соблюдение `lintDebug` |
+| 2026-12-26 | Порядок применения `NORMAL_MODE_ONLY_STREAMS`: `SYSTEM → NOTIFICATION → RING` | На Android 13 потоки алиасятся к `STREAM_RING`; проверка на эмуляторе показала, что `STREAM_SYSTEM` в конце перезаписывал громкость звонка с `6/7` на `4/7` |
+| 2026-12-26 | Удалён `lockscreen_sounds_enabled`, чтение `vibrate_when_ringing` приоритетно перед `ring_vibration_intensity` | На Android 13 `lockscreen_sounds_enabled` недоступен через `WRITE_SETTINGS` и вызывал ложный `Partially applied`; после удаления стандартный профиль даёт полный зелёный `Success` |

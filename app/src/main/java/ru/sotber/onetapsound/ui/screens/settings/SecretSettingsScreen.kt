@@ -57,7 +57,6 @@ fun SecretSettingsScreen(
             onVibrateWhenRingingChange = viewModel::setVibrateWhenRinging,
             onHapticFeedbackChange = viewModel::setHapticFeedbackEnabled,
             onTouchSoundsChange = viewModel::setTouchSoundsEnabled,
-            onLockScreenSoundsChange = viewModel::setLockScreenSoundsEnabled,
             onThemeSelect = viewModel::setAppTheme,
             onButtonLabelChange = viewModel::setPrimaryButtonLabel,
         )

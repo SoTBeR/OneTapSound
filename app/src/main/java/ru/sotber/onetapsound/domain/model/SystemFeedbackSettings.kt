@@ -5,7 +5,6 @@ data class SystemFeedbackSettings(
     val vibrateWhenRinging: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
     val touchSoundsEnabled: Boolean = false,
-    val lockScreenSoundsEnabled: Boolean = false,
 ) {
     companion object {
         val DEFAULT = SystemFeedbackSettings()

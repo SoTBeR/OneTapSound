@@ -13,7 +13,6 @@ fun SystemFeedbackSectionCard(
     onVibrateWhenRingingChange: (Boolean) -> Unit,
     onHapticFeedbackChange: (Boolean) -> Unit,
     onTouchSoundsChange: (Boolean) -> Unit,
-    onLockScreenSoundsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     SectionCard(
@@ -42,11 +41,6 @@ fun SystemFeedbackSectionCard(
             labelResId = R.string.settings_feedback_touch_sounds,
             checked = feedback.touchSoundsEnabled,
             onCheckedChange = onTouchSoundsChange,
-        )
-        SettingsSwitchRow(
-            labelResId = R.string.settings_feedback_lock_sounds,
-            checked = feedback.lockScreenSoundsEnabled,
-            onCheckedChange = onLockScreenSoundsChange,
         )
     }
 }

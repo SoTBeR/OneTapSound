@@ -131,7 +131,6 @@ class ApplySoundProfileUseCase @Inject constructor(
         tracker.record(settingsGateway.setVibrateWhenRinging(feedback.vibrateWhenRinging))
         tracker.record(settingsGateway.setHapticFeedbackEnabled(feedback.hapticFeedbackEnabled))
         tracker.record(settingsGateway.setTouchSoundsEnabled(feedback.touchSoundsEnabled))
-        tracker.record(settingsGateway.setLockScreenSoundsEnabled(feedback.lockScreenSoundsEnabled))
     }
 
     private fun applyDndEnableIfNeeded(
@@ -182,10 +181,12 @@ class ApplySoundProfileUseCase @Inject constructor(
             AudioStreamType.VOICE_CALL,
         )
 
+        // На Android 13 и ColorOS потоки SYSTEM/NOTIFICATION/RING могут делить один канал,
+        // поэтому выставляем RING последним, чтобы звонок всегда имел наивысший приоритет.
         private val NORMAL_MODE_ONLY_STREAMS = listOf(
-            AudioStreamType.RING,
-            AudioStreamType.NOTIFICATION,
             AudioStreamType.SYSTEM,
+            AudioStreamType.NOTIFICATION,
+            AudioStreamType.RING,
         )
     }
 }

@@ -94,7 +94,6 @@
     <string name="settings_feedback_vibrate_ring">Вибрация при звонке</string>
     <string name="settings_feedback_haptic">Тактильный отклик</string>
     <string name="settings_feedback_touch_sounds">Звуки касаний</string>
-    <string name="settings_feedback_lock_sounds">Звук блокировки</string>
     <string name="settings_feedback_permission_hint">Выдайте разрешение на изменение системных настроек выше, чтобы применять этот блок.</string>
 
     <!-- Appearance section -->

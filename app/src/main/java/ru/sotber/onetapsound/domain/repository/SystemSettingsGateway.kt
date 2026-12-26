@@ -28,7 +28,5 @@ interface SystemSettingsGateway {
 
     fun setTouchSoundsEnabled(enabled: Boolean): Boolean
 
-    fun setLockScreenSoundsEnabled(enabled: Boolean): Boolean
-
     fun captureCurrentSettings(): DeviceSettingsSnapshot
 }

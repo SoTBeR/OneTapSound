@@ -94,7 +94,6 @@
     <string name="settings_feedback_vibrate_ring">Vibrate when ringing</string>
     <string name="settings_feedback_haptic">Touch feedback</string>
     <string name="settings_feedback_touch_sounds">Touch sounds</string>
-    <string name="settings_feedback_lock_sounds">Screen lock sound</string>
     <string name="settings_feedback_permission_hint">Grant Modify system settings above to apply this section.</string>
 
     <!-- Appearance section -->

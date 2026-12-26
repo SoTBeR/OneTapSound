@@ -74,7 +74,6 @@ class FakeSystemSettingsGateway(
         vibrateWhenRinging = true,
         hapticFeedbackEnabled = false,
         touchSoundsEnabled = true,
-        lockScreenSoundsEnabled = true,
     ),
 ) : SystemSettingsGateway {
     var applyCallsCount: Int = 0
@@ -127,11 +126,6 @@ class FakeSystemSettingsGateway(
     }
 
     override fun setTouchSoundsEnabled(enabled: Boolean): Boolean {
-        applyCallsCount++
-        return true
-    }
-
-    override fun setLockScreenSoundsEnabled(enabled: Boolean): Boolean {
         applyCallsCount++
         return true
     }

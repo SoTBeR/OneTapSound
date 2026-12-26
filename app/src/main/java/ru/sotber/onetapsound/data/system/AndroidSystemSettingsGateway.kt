@@ -130,12 +130,6 @@ class AndroidSystemSettingsGateway @Inject constructor(
             if (enabled) FLAG_ENABLED else FLAG_DISABLED,
         )
 
-    override fun setLockScreenSoundsEnabled(enabled: Boolean): Boolean =
-        putSystemIntSafely(
-            KEY_LOCKSCREEN_SOUNDS_ENABLED,
-            if (enabled) FLAG_ENABLED else FLAG_DISABLED,
-        )
-
     override fun captureCurrentSettings(): DeviceSettingsSnapshot = DeviceSettingsSnapshot(
         volumes = readCurrentVolumes(),
         ringerMode = runCatching { getCurrentRingerMode() }.getOrNull(),
@@ -155,9 +149,6 @@ class AndroidSystemSettingsGateway @Inject constructor(
             value == FLAG_ENABLED
         },
         touchSoundsEnabled = readSystemBoolean(Settings.System.SOUND_EFFECTS_ENABLED) { value ->
-            value == FLAG_ENABLED
-        },
-        lockScreenSoundsEnabled = readSystemBoolean(KEY_LOCKSCREEN_SOUNDS_ENABLED) { value ->
             value == FLAG_ENABLED
         },
     )
@@ -198,12 +189,15 @@ class AndroidSystemSettingsGateway @Inject constructor(
     }
 
     private fun readCurrentVibrateWhenRinging(): Boolean? {
+        readSystemBoolean(KEY_VIBRATE_WHEN_RINGING) { value -> value == FLAG_ENABLED }?.let {
+            return it
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            readSystemInt(KEY_RING_VIBRATION_INTENSITY)?.let { intensity ->
-                return intensity > FLAG_DISABLED
+            return readSystemInt(KEY_RING_VIBRATION_INTENSITY)?.let { intensity ->
+                intensity > FLAG_DISABLED
             }
         }
-        return readSystemBoolean(KEY_VIBRATE_WHEN_RINGING) { value -> value == FLAG_ENABLED }
+        return null
     }
 
     private fun resolveBrightnessBounds(): Pair<Int, Int> {
@@ -271,6 +265,5 @@ class AndroidSystemSettingsGateway @Inject constructor(
         private const val KEY_RING_VIBRATION_INTENSITY = "ring_vibration_intensity"
         private const val KEY_VIBRATE_WHEN_RINGING = "vibrate_when_ringing"
         private const val KEY_HAPTIC_FEEDBACK_ENABLED = "haptic_feedback_enabled"
-        private const val KEY_LOCKSCREEN_SOUNDS_ENABLED = "lockscreen_sounds_enabled"
     }
 }

@@ -28,8 +28,6 @@ class CaptureCurrentDeviceProfileUseCase @Inject constructor(
                         ?: current.systemFeedback.hapticFeedbackEnabled,
                     touchSoundsEnabled = snapshot.touchSoundsEnabled
                         ?: current.systemFeedback.touchSoundsEnabled,
-                    lockScreenSoundsEnabled = snapshot.lockScreenSoundsEnabled
-                        ?: current.systemFeedback.lockScreenSoundsEnabled,
                 ),
             ).sanitized()
         }

@@ -42,7 +42,6 @@ class CaptureCurrentDeviceProfileUseCaseTest {
             vibrateWhenRinging = false,
             hapticFeedbackEnabled = null,
             touchSoundsEnabled = false,
-            lockScreenSoundsEnabled = true,
         )
         val useCase = CaptureCurrentDeviceProfileUseCase(
             settingsGateway = SnapshotOnlyGateway(snapshot),
@@ -66,7 +65,6 @@ class CaptureCurrentDeviceProfileUseCaseTest {
         assertFalse(saved.systemFeedback.vibrateWhenRinging)
         assertTrue(saved.systemFeedback.hapticFeedbackEnabled)
         assertFalse(saved.systemFeedback.touchSoundsEnabled)
-        assertTrue(saved.systemFeedback.lockScreenSoundsEnabled)
     }
 
     private class FakeSoundProfileRepository(initial: SoundProfile) : SoundProfileRepository {
@@ -103,7 +101,6 @@ class CaptureCurrentDeviceProfileUseCaseTest {
         override fun setVibrateWhenRinging(enabled: Boolean) = false
         override fun setHapticFeedbackEnabled(enabled: Boolean) = false
         override fun setTouchSoundsEnabled(enabled: Boolean) = false
-        override fun setLockScreenSoundsEnabled(enabled: Boolean) = false
         override fun captureCurrentSettings(): DeviceSettingsSnapshot = snapshot
     }
 }
