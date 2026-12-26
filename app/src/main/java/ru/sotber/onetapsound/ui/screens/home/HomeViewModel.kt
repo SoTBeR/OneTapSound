@@ -40,6 +40,7 @@ class HomeViewModel @Inject constructor(
 
     private var applyJob: Job? = null
     private var resetFeedbackJob: Job? = null
+    private var secretHoldJob: Job? = null
     private var lastApplyTimestampMs: Long = INITIAL_TIMESTAMP_MS
 
     init {
@@ -56,16 +57,12 @@ class HomeViewModel @Inject constructor(
     }
 
     fun onPrimaryButtonClick() {
-        if (secretTapDetector.registerTap()) {
-            applyJob?.cancel()
-            resetFeedbackJob?.cancel()
-            updateFeedback(HomeFeedbackState.IDLE)
-            navigationChannel.trySend(HomeNavigationEvent.OpenSecretSettings)
-            return
-        }
+        secretHoldJob?.cancel()
+        secretHoldJob = null
+        secretTapDetector.registerTap()
 
         val nowMs = clockMs()
-        // Защита от очереди системных вызовов во время быстрой серии 2..8 нажатий.
+        // Защита от очереди системных вызовов при частых повторных нажатиях.
         if (lastApplyTimestampMs != INITIAL_TIMESTAMP_MS &&
             nowMs - lastApplyTimestampMs < APPLY_DEBOUNCE_MS
         ) {
@@ -74,6 +71,30 @@ class HomeViewModel @Inject constructor(
         lastApplyTimestampMs = nowMs
 
         applyProfile()
+    }
+
+    fun onPrimaryButtonPressStart() {
+        secretHoldJob?.cancel()
+        secretHoldJob = null
+        if (!secretTapDetector.tryStartSecretHold()) return
+
+        secretHoldJob = viewModelScope.launch {
+            delay(SecretTapDetector.REQUIRED_HOLD_DURATION_MS)
+            openSecretSettings()
+        }
+    }
+
+    fun onPrimaryButtonPressEnd() {
+        secretHoldJob?.cancel()
+        secretHoldJob = null
+    }
+
+    private fun openSecretSettings() {
+        applyJob?.cancel()
+        resetFeedbackJob?.cancel()
+        secretHoldJob = null
+        updateFeedback(HomeFeedbackState.IDLE)
+        navigationChannel.trySend(HomeNavigationEvent.OpenSecretSettings)
     }
 
     private fun applyProfile() {
