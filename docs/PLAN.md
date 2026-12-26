@@ -6,8 +6,8 @@
 
 - **Активный этап**: MVP v1.0.0 **завершён** (готово к ручному тестированию на OPPO Reno 8T)
 - **Активная ветка**: `dev` (ветка `feat/mvp-core` влита через `--no-ff`)
-- **Последнее выполненное**: выполнена сквозная проверка на эмуляторе `emulator-5554` (Android 13, API 33), исправлены порядок алиасированных потоков (`SYSTEM → NOTIFICATION → RING`) и защищённый ключ `lockscreen_sounds_enabled`, повторно подтверждён зелёный результат `Settings restored` / `Profile applied (14 settings)`
-- **Следующий шаг**: ручная проверка на OPPO Reno 8T (ColorOS, Android 13+); после подтверждения — релиз `dev` → `main` (`v1.0.0`)
+- **Последнее выполненное**: добавлены подтверждение чтения с устройства (`ConfirmAlertDialog`), разделение блока разрешений (отсутствующие сверху / полученные снизу), монохромная тема (`AppTheme.MONOCHROME`), анимированный футер `Powered by SAPP` с металлическим бликом и GitHub CI/CD + авторелиз по тегам `v*.*.*` на `main`; всё проверено `testDebugUnitTest`, `assembleDebug`, `assembleRelease`, `lintDebug` и на `emulator-5554`
+- **Следующий шаг**: подключить GitHub `origin`, при необходимости добавить секреты подписи APK и выпустить `v1.0.0` на `main` (после подтверждения пользователя)
 - **Блокеры / открытые вопросы**: нет
 - **Обновлено**: 2026-12-26
 
@@ -84,3 +84,6 @@
 | 2026-12-26 | `<queries>` для системных экранов настроек и строгий запрет бэкапа в `data_extraction_rules.xml` / `backup_rules.xml` | Корректный `resolveActivity()` на Android 11+ (включая OPPO ColorOS) и соблюдение `lintDebug` |
 | 2026-12-26 | Порядок применения `NORMAL_MODE_ONLY_STREAMS`: `SYSTEM → NOTIFICATION → RING` | На Android 13 потоки алиасятся к `STREAM_RING`; проверка на эмуляторе показала, что `STREAM_SYSTEM` в конце перезаписывал громкость звонка с `6/7` на `4/7` |
 | 2026-12-26 | Удалён `lockscreen_sounds_enabled`, чтение `vibrate_when_ringing` приоритетно перед `ring_vibration_intensity` | На Android 13 `lockscreen_sounds_enabled` недоступен через `WRITE_SETTINGS` и вызывал ложный `Partially applied`; после удаления стандартный профиль даёт полный зелёный `Success` |
+| 2026-12-26 | Разделение карточек разрешений (`MissingPermissionsCard` сверху, `GrantedPermissionsCard` снизу) и `ConfirmAlertDialog` для чтения с телефона | Скрывает уже решённые задачи с первого экрана настроек и защищает настроенный профиль от случайной перезаписи |
+| 2026-12-26 | Монохромная тема (`AppTheme.MONOCHROME`) и футер `Powered by SAPP` с диагональным бликом | Расширение мульти-тем на базе единой ахроматической палитры без хардкода цветов и аккуратный брендинг |
+| 2026-12-26 | GitHub Actions (`ci.yml` + `release.yml` + `dependabot.yml`) с `Gitleaks`, проверкой SemVer-тега на `main` и опциональной подписью APK | Автоматизация quality/security gates, воспроизводимые релизы по тегам `v*.*.*` без хранения ключей в репозитории |

@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,20 +34,96 @@ import ru.sotber.onetapsound.ui.theme.bodyMediumBold
 
 private val STATUS_ICON_SIZE = 22.dp
 
+private data class PermissionItem(
+    @param:StringRes val titleResId: Int,
+    @param:StringRes val descriptionResId: Int,
+    val isGranted: Boolean,
+    val onGrantClick: () -> Unit,
+)
+
 @Composable
-fun PermissionsCard(
+fun MissingPermissionsCard(
     permissions: SystemPermissionsState,
     onOpenDndSettings: () -> Unit,
     onOpenWriteSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val allGranted = permissions.isDndAccessGranted && permissions.isWriteSettingsGranted
-    val accentColor = if (allGranted) {
-        MaterialTheme.colorScheme.secondary
-    } else {
-        MaterialTheme.colorScheme.tertiary
+    val missingItems = buildList {
+        if (!permissions.isDndAccessGranted) {
+            add(
+                PermissionItem(
+                    titleResId = R.string.settings_permission_dnd_title,
+                    descriptionResId = R.string.settings_permission_dnd_desc,
+                    isGranted = false,
+                    onGrantClick = onOpenDndSettings,
+                ),
+            )
+        }
+        if (!permissions.isWriteSettingsGranted) {
+            add(
+                PermissionItem(
+                    titleResId = R.string.settings_permission_write_title,
+                    descriptionResId = R.string.settings_permission_write_desc,
+                    isGranted = false,
+                    onGrantClick = onOpenWriteSettings,
+                ),
+            )
+        }
     }
+    if (missingItems.isEmpty()) return
 
+    PermissionsGroupCard(
+        titleResId = R.string.settings_permissions_missing_title,
+        accentColor = MaterialTheme.colorScheme.tertiary,
+        items = missingItems,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun GrantedPermissionsCard(
+    permissions: SystemPermissionsState,
+    modifier: Modifier = Modifier,
+) {
+    val grantedItems = buildList {
+        if (permissions.isDndAccessGranted) {
+            add(
+                PermissionItem(
+                    titleResId = R.string.settings_permission_dnd_title,
+                    descriptionResId = R.string.settings_permission_dnd_desc,
+                    isGranted = true,
+                    onGrantClick = {},
+                ),
+            )
+        }
+        if (permissions.isWriteSettingsGranted) {
+            add(
+                PermissionItem(
+                    titleResId = R.string.settings_permission_write_title,
+                    descriptionResId = R.string.settings_permission_write_desc,
+                    isGranted = true,
+                    onGrantClick = {},
+                ),
+            )
+        }
+    }
+    if (grantedItems.isEmpty()) return
+
+    PermissionsGroupCard(
+        titleResId = R.string.settings_permissions_granted_title,
+        accentColor = MaterialTheme.colorScheme.secondary,
+        items = grantedItems,
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun PermissionsGroupCard(
+    @StringRes titleResId: Int,
+    accentColor: Color,
+    items: List<PermissionItem>,
+    modifier: Modifier = Modifier,
+) {
     ElevatedCard(
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.elevatedCardColors(
@@ -74,25 +151,16 @@ fun PermissionsCard(
                     .padding(MaterialThemeSpacing.medium),
             ) {
                 Text(
-                    text = stringResource(R.string.settings_permissions_title),
+                    text = stringResource(titleResId),
                     style = MaterialTheme.typography.titleMedium,
                 )
 
-                PermissionRow(
-                    titleResId = R.string.settings_permission_dnd_title,
-                    descriptionResId = R.string.settings_permission_dnd_desc,
-                    isGranted = permissions.isDndAccessGranted,
-                    onGrantClick = onOpenDndSettings,
-                )
-
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                PermissionRow(
-                    titleResId = R.string.settings_permission_write_title,
-                    descriptionResId = R.string.settings_permission_write_desc,
-                    isGranted = permissions.isWriteSettingsGranted,
-                    onGrantClick = onOpenWriteSettings,
-                )
+                items.forEachIndexed { index, item ->
+                    if (index > 0) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    }
+                    PermissionRow(item = item)
+                }
             }
         }
     }
@@ -100,10 +168,7 @@ fun PermissionsCard(
 
 @Composable
 private fun PermissionRow(
-    @StringRes titleResId: Int,
-    @StringRes descriptionResId: Int,
-    isGranted: Boolean,
-    onGrantClick: () -> Unit,
+    item: PermissionItem,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -112,16 +177,16 @@ private fun PermissionRow(
     ) {
         Icon(
             painter = painterResource(
-                if (isGranted) R.drawable.ic_check else R.drawable.ic_warning,
+                if (item.isGranted) R.drawable.ic_check else R.drawable.ic_warning,
             ),
             contentDescription = stringResource(
-                if (isGranted) {
+                if (item.isGranted) {
                     R.string.settings_cd_permission_granted
                 } else {
                     R.string.settings_cd_permission_missing
                 },
             ),
-            tint = if (isGranted) {
+            tint = if (item.isGranted) {
                 MaterialTheme.colorScheme.secondary
             } else {
                 MaterialTheme.colorScheme.tertiary
@@ -134,17 +199,17 @@ private fun PermissionRow(
             modifier = Modifier.weight(1f),
         ) {
             Text(
-                text = stringResource(titleResId),
+                text = stringResource(item.titleResId),
                 style = MaterialTheme.typography.bodyMediumBold,
             )
             Text(
-                text = stringResource(descriptionResId),
+                text = stringResource(item.descriptionResId),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
-        if (isGranted) {
+        if (item.isGranted) {
             Text(
                 text = stringResource(R.string.settings_permission_granted),
                 style = MaterialTheme.typography.labelMedium,
@@ -152,7 +217,7 @@ private fun PermissionRow(
             )
         } else {
             FilledTonalButton(
-                onClick = onGrantClick,
+                onClick = item.onGrantClick,
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(

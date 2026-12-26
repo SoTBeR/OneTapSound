@@ -22,6 +22,11 @@ enum class AppTheme(
         storageKey = "dark",
         labelResId = R.string.theme_dark,
         isDark = true,
+    ),
+    MONOCHROME(
+        storageKey = "monochrome",
+        labelResId = R.string.theme_monochrome,
+        isDark = null,
     );
 
     companion object {
