@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,15 +8,32 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use(::load)
+    }
+}
+
 val releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    ?.takeIf(String::isNotBlank)
+    ?: keystoreProperties.getProperty("storeFile")?.takeIf(String::isNotBlank)
 val releaseKeystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+    ?.takeIf(String::isNotBlank)
+    ?: keystoreProperties.getProperty("storePassword")?.takeIf(String::isNotBlank)
 val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
+    ?.takeIf(String::isNotBlank)
+    ?: keystoreProperties.getProperty("keyAlias")?.takeIf(String::isNotBlank)
 val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
-val hasReleaseSigning = !releaseKeystorePath.isNullOrBlank() &&
-    !releaseKeystorePassword.isNullOrBlank() &&
-    !releaseKeyAlias.isNullOrBlank() &&
-    !releaseKeyPassword.isNullOrBlank() &&
-    file(releaseKeystorePath).exists()
+    ?.takeIf(String::isNotBlank)
+    ?: keystoreProperties.getProperty("keyPassword")?.takeIf(String::isNotBlank)
+
+val releaseKeystoreFile = releaseKeystorePath?.let { path -> rootProject.file(path) }
+val hasReleaseSigning = releaseKeystoreFile != null &&
+    releaseKeystoreFile.exists() &&
+    releaseKeystorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null
 
 android {
     namespace = "ru.sotber.onetapsound"
@@ -35,7 +54,7 @@ android {
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
-                storeFile = file(requireNotNull(releaseKeystorePath))
+                storeFile = requireNotNull(releaseKeystoreFile)
                 storePassword = releaseKeystorePassword
                 keyAlias = releaseKeyAlias
                 keyPassword = releaseKeyPassword
