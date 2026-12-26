@@ -1,0 +1,21 @@
+---
+description: OneTapSound project rules, architecture, and RAG pointers
+alwaysApply: true
+---
+
+# OneTapSound Rules Pointer
+
+Read and follow `AGENTS.md` as the single source of truth for this repository.
+
+Additional context:
+- Architecture & Android/ColorOS invariants: `docs/ARCHITECTURE.md`
+- Current progress, handoff & ADRs: `docs/PLAN.md`
+- Curated RAG file index: `llms.txt`
+
+Core guardrails:
+- Never add `INTERNET` permission, commit secrets (`keystore.properties`, `*.jks`), or export the secret settings route.
+- Keep `domain/` pure Kotlin (no `android.*`); use MVVM + UDF with `sealed interface UiState`.
+- Localize every user-facing string and `contentDescription` in both `values/strings.xml` (EN) and `values-ru/strings.xml` (RU).
+- Do not hardcode UI values or generate/simulate icons in code.
+- Keep `kotlinx-serialization-json` pinned at `1.9.0` while on Kotlin `2.2.10` and use AGP `9.3.3` built-in Kotlin (no `kotlin-android`).
+- Preserve `ApplySoundProfileUseCase` order (`SYSTEM → NOTIFICATION → RING` last) and secret gesture (`tap` + continuous `9s` hold within `3s`).

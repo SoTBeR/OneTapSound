@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">OneTapSound</string>
+
+    <!-- Theme -->
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_monochrome">Монохром</string>
+
+    <!-- Home screen -->
+    <string name="home_primary_button_default">Восстановить звук</string>
+    <string name="home_status_applying">Применяем настройки…</string>
+    <string name="home_status_applied">Звук и настройки восстановлены</string>
+    <string name="home_status_partial">Частично применено</string>
+    <string name="home_status_no_sections">Все разделы отключены</string>
+    <string name="home_status_error">Не удалось применить настройки</string>
+    <string name="home_cd_restore_action">Восстановить сохранённые настройки телефона</string>
+    <string name="home_cd_settings_applied">Настройки успешно восстановлены</string>
+
+    <!-- Secret settings screen -->
+    <string name="settings_title">Настройка профиля</string>
+    <string name="settings_cd_back">Назад</string>
+    <string name="settings_cd_reset">Сбросить профиль по умолчанию</string>
+    <string name="settings_reset_dialog_title">Сбросить профиль?</string>
+    <string name="settings_reset_dialog_text">Все параметры звука, экрана и системного отклика будут возвращены к значениям по умолчанию.</string>
+    <string name="settings_action_confirm_reset">Сбросить</string>
+    <string name="settings_action_cancel">Отмена</string>
+    <string name="settings_capture_dialog_title">Считать настройки с телефона?</string>
+    <string name="settings_capture_dialog_text">Текущие значения звука, экрана и системного отклика на этом телефоне перезапишут сохранённый профиль.</string>
+    <string name="settings_action_confirm_capture">Считать</string>
+
+    <!-- Permissions card -->
+    <string name="settings_permissions_missing_title">Требуются разрешения</string>
+    <string name="settings_permissions_granted_title">Полученные разрешения</string>
+    <string name="settings_permission_dnd_title">Доступ к «Не беспокоить»</string>
+    <string name="settings_permission_dnd_desc">Нужен для режима «Без звука» и переключения «Не беспокоить».</string>
+    <string name="settings_permission_write_title">Изменение системных настроек</string>
+    <string name="settings_permission_write_desc">Нужно для яркости, таймаута, автоповорота, вибрации и звуков касаний.</string>
+    <string name="settings_permission_granted">Выдано</string>
+    <string name="settings_permission_open_action">Открыть</string>
+    <string name="settings_cd_permission_granted">Разрешение выдано</string>
+    <string name="settings_cd_permission_missing">Требуется разрешение</string>
+
+    <!-- Quick actions -->
+    <string name="settings_action_capture_current">Считать с телефона</string>
+    <string name="settings_action_test_profile">Проверить профиль</string>
+
+    <!-- Banners -->
+    <string name="settings_banner_captured">Текущие настройки телефона сохранены в профиль</string>
+    <string name="settings_banner_test_success">Профиль применён (%1$d параметров)</string>
+    <string name="settings_banner_test_partial">Применено %1$d, пропущено %2$d (проверьте права)</string>
+    <string name="settings_banner_test_no_sections">Включите хотя бы один блок для применения</string>
+    <string name="settings_banner_test_failure">Не удалось применить настройки</string>
+    <string name="settings_banner_reset_done">Профиль сброшен к значениям по умолчанию</string>
+    <string name="settings_banner_open_settings_failed">Не удалось открыть системные настройки</string>
+
+    <!-- Volume section -->
+    <string name="settings_volume_title">Громкость</string>
+    <string name="settings_volume_media">Медиа</string>
+    <string name="settings_volume_ring">Звонки</string>
+    <string name="settings_volume_notification">Уведомления</string>
+    <string name="settings_volume_alarm">Будильник</string>
+    <string name="settings_volume_voice_call">Разговор</string>
+    <string name="settings_volume_system">Системные звуки</string>
+    <string name="settings_volume_percent_value">%1$d%%</string>
+    <string name="settings_volume_silent_hint">В режиме «Вибрация» или «Без звука» звонки, уведомления и системные звуки пропускаются, чтобы Android не сбросил режим обратно.</string>
+
+    <!-- Ringer mode section -->
+    <string name="settings_ringer_title">Режим звука</string>
+    <string name="settings_ringer_normal">Со звуком</string>
+    <string name="settings_ringer_vibrate">Вибрация</string>
+    <string name="settings_ringer_silent">Без звука</string>
+
+    <!-- DND section -->
+    <string name="settings_dnd_title">Не беспокоить</string>
+    <string name="settings_dnd_off">Выкл</string>
+    <string name="settings_dnd_priority">Приоритетные</string>
+    <string name="settings_dnd_alarms_only">Будильники</string>
+    <string name="settings_dnd_total_silence">Тишина</string>
+    <string name="settings_dnd_permission_hint">Выдайте доступ к «Не беспокоить» выше, чтобы применять этот блок.</string>
+
+    <!-- Display section -->
+    <string name="settings_display_title">Экран и яркость</string>
+    <string name="settings_display_auto_brightness">Автояркость</string>
+    <string name="settings_display_brightness_level">Яркость вручную</string>
+    <string name="settings_display_timeout">Отключение экрана</string>
+    <string name="settings_display_auto_rotate">Автоповорот экрана</string>
+    <string name="settings_display_permission_hint">Выдайте разрешение на изменение системных настроек выше, чтобы применять этот блок.</string>
+    <string name="settings_timeout_15s">15 сек</string>
+    <string name="settings_timeout_30s">30 сек</string>
+    <string name="settings_timeout_1m">1 мин</string>
+    <string name="settings_timeout_2m">2 мин</string>
+    <string name="settings_timeout_5m">5 мин</string>
+    <string name="settings_timeout_10m">10 мин</string>
+    <string name="settings_timeout_30m">30 мин</string>
+
+    <!-- System feedback section -->
+    <string name="settings_feedback_title">Вибрация и системные звуки</string>
+    <string name="settings_feedback_vibrate_ring">Вибрация при звонке</string>
+    <string name="settings_feedback_haptic">Тактильный отклик</string>
+    <string name="settings_feedback_touch_sounds">Звуки касаний</string>
+    <string name="settings_feedback_permission_hint">Выдайте разрешение на изменение системных настроек выше, чтобы применять этот блок.</string>
+
+    <!-- Appearance section -->
+    <string name="settings_appearance_title">Оформление и главная кнопка</string>
+    <string name="settings_appearance_theme_label">Тема приложения</string>
+    <string name="settings_appearance_button_label">Подпись главной кнопки</string>
+    <string name="settings_appearance_button_placeholder">Восстановить звук</string>
+    <string name="settings_appearance_counter">%1$d/%2$d</string>
+    <string name="settings_app_version">Версия %1$s (%2$d)</string>
+
+    <!-- Accessibility -->
+    <string name="settings_cd_section_toggle">Включить раздел %1$s</string>
+    <string name="settings_cd_warning_icon">Предупреждение</string>
+    <string name="settings_cd_dismiss_banner">Скрыть сообщение</string>
+</resources>
