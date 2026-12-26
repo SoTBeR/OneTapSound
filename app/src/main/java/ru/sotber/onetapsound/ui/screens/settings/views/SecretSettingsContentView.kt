@@ -30,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ru.sotber.onetapsound.BuildConfig
 import ru.sotber.onetapsound.R
 import ru.sotber.onetapsound.data.preferences.AppTheme
 import ru.sotber.onetapsound.domain.model.AudioStreamType
@@ -267,7 +268,10 @@ fun SecretSettingsContentView(
             }
 
             item(key = "powered_by_sapp") {
-                PoweredBySappFooter()
+                PoweredBySappFooter(
+                    versionName = BuildConfig.VERSION_NAME,
+                    versionCode = BuildConfig.VERSION_CODE,
+                )
             }
         }
     }

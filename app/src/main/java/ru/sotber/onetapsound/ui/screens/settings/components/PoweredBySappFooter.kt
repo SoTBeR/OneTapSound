@@ -6,7 +6,8 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -43,15 +44,41 @@ private const val BASE_ALPHA_LIGHT = 0.45f
 private const val HIGHLIGHT_ALPHA_LIGHT = 0.92f
 private const val SHEEN_BAND_WIDTH_RATIO = 0.45f
 private val FOOTER_LETTER_SPACING = 1.2.sp
+private const val PREVIEW_VERSION_NAME = "1.0.0"
+private const val PREVIEW_VERSION_CODE = 1
 
 /**
- * Подпись "Powered by SAPP" с диагональным металлическим бликом,
- * проходящим из нижнего левого угла в правый верхний угол.
+ * Футер настроек: версия приложения над подписью "Powered by SAPP"
+ * с диагональным металлическим бликом из нижнего левого угла в правый верхний угол.
  */
 @Composable
 fun PoweredBySappFooter(
+    versionName: String,
+    versionCode: Int,
     modifier: Modifier = Modifier,
 ) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(MaterialThemeSpacing.extraSmall),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = MaterialThemeSpacing.small),
+    ) {
+        Text(
+            text = stringResource(
+                R.string.settings_app_version,
+                versionName,
+                versionCode,
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        MetallicSappLabel()
+    }
+}
+
+@Composable
+private fun MetallicSappLabel() {
     var textSize by remember { mutableStateOf(IntSize.Zero) }
     val transition = rememberInfiniteTransition(label = "poweredBySappSheen")
 
@@ -102,31 +129,27 @@ fun PoweredBySappFooter(
         end = Offset(x = sweepX + bandWidth, y = 0f),
     )
 
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = MaterialThemeSpacing.small),
-    ) {
-        Text(
-            text = stringResource(R.string.settings_powered_by_sapp),
-            style = MaterialTheme.typography.labelLarge.copy(
-                brush = metallicBrush,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = FOOTER_LETTER_SPACING,
-            ),
-            modifier = Modifier.onGloballyPositioned { coordinates ->
-                textSize = coordinates.size
-            },
-        )
-    }
+    Text(
+        text = stringResource(R.string.settings_powered_by_sapp),
+        style = MaterialTheme.typography.labelLarge.copy(
+            brush = metallicBrush,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = FOOTER_LETTER_SPACING,
+        ),
+        modifier = Modifier.onGloballyPositioned { coordinates ->
+            textSize = coordinates.size
+        },
+    )
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun PoweredBySappFooterLightPreview() {
     OneTapSoundTheme(appTheme = AppTheme.LIGHT) {
-        PoweredBySappFooter()
+        PoweredBySappFooter(
+            versionName = PREVIEW_VERSION_NAME,
+            versionCode = PREVIEW_VERSION_CODE,
+        )
     }
 }
 
@@ -134,7 +157,10 @@ private fun PoweredBySappFooterLightPreview() {
 @Composable
 private fun PoweredBySappFooterDarkPreview() {
     OneTapSoundTheme(appTheme = AppTheme.DARK) {
-        PoweredBySappFooter()
+        PoweredBySappFooter(
+            versionName = PREVIEW_VERSION_NAME,
+            versionCode = PREVIEW_VERSION_CODE,
+        )
     }
 }
 
@@ -142,6 +168,9 @@ private fun PoweredBySappFooterDarkPreview() {
 @Composable
 private fun PoweredBySappFooterMonochromePreview() {
     OneTapSoundTheme(appTheme = AppTheme.MONOCHROME) {
-        PoweredBySappFooter()
+        PoweredBySappFooter(
+            versionName = PREVIEW_VERSION_NAME,
+            versionCode = PREVIEW_VERSION_CODE,
+        )
     }
 }
