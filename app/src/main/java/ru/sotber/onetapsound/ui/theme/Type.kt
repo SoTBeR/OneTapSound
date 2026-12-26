@@ -2,13 +2,19 @@ package ru.sotber.onetapsound.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import ru.sotber.onetapsound.R
 
-// Используем системный геометрический sans-serif без внешних сетевых запросов;
-// при добавлении локального res/font/inter_variable.ttf заменить на FontFamily(Font(...)).
-val AppFontFamily: FontFamily = FontFamily.SansSerif
+// Локальная гарнитура Inter (оффлайн, без разрешения INTERNET).
+val AppFontFamily: FontFamily = FontFamily(
+    Font(resId = R.font.inter_regular, weight = FontWeight.Normal),
+    Font(resId = R.font.inter_medium, weight = FontWeight.Medium),
+    Font(resId = R.font.inter_semibold, weight = FontWeight.SemiBold),
+    Font(resId = R.font.inter_bold, weight = FontWeight.Bold),
+)
 
 val AppTypography = Typography(
     displayLarge = TextStyle(
