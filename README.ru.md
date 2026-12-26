@@ -9,9 +9,8 @@
     <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
     <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   </p>
+  <p>Минималистичное Android-приложение, которое по <strong>одному нажатию</strong> восстанавливает заранее настроенный профиль звука, экрана и системного отклика на телефоне.</p>
 </div>
-
-Минималистичное Android-приложение, которое по **одному нажатию** восстанавливает заранее настроенный профиль звука, экрана и системного отклика на телефоне.
 
 ## О проекте
 

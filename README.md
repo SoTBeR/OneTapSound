@@ -9,9 +9,8 @@
     <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
     <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   </p>
+  <p>A minimalist Android utility that restores a preconfigured phone sound, display, and system feedback profile with a <strong>single tap</strong>.</p>
 </div>
-
-A minimalist Android utility that restores a preconfigured phone sound, display, and system feedback profile with a **single tap**.
 
 ## Overview
 
