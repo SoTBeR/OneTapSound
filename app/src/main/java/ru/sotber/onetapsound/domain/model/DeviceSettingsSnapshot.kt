@@ -11,5 +11,4 @@ data class DeviceSettingsSnapshot(
     val vibrateWhenRinging: Boolean?,
     val hapticFeedbackEnabled: Boolean?,
     val touchSoundsEnabled: Boolean?,
-    val lockScreenSoundsEnabled: Boolean?,
 )

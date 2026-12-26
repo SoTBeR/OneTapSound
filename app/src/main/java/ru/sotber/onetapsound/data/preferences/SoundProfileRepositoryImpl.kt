@@ -51,7 +51,6 @@ class SoundProfileRepositoryImpl @Inject constructor(
         val FEEDBACK_VIBRATE_WHEN_RINGING = booleanPreferencesKey("profile_feedback_vibrate_ringing")
         val FEEDBACK_HAPTIC_ENABLED = booleanPreferencesKey("profile_feedback_haptic")
         val FEEDBACK_TOUCH_SOUNDS = booleanPreferencesKey("profile_feedback_touch_sounds")
-        val FEEDBACK_LOCK_SCREEN_SOUNDS = booleanPreferencesKey("profile_feedback_lock_sounds")
     }
 
     override fun observeProfile(): Flow<SoundProfile> = dataStore.data.map(::readProfile)
@@ -116,8 +115,6 @@ class SoundProfileRepositoryImpl @Inject constructor(
                     ?: default.systemFeedback.hapticFeedbackEnabled,
                 touchSoundsEnabled = prefs[Keys.FEEDBACK_TOUCH_SOUNDS]
                     ?: default.systemFeedback.touchSoundsEnabled,
-                lockScreenSoundsEnabled = prefs[Keys.FEEDBACK_LOCK_SCREEN_SOUNDS]
-                    ?: default.systemFeedback.lockScreenSoundsEnabled,
             ),
         ).sanitized()
     }
@@ -147,6 +144,5 @@ class SoundProfileRepositoryImpl @Inject constructor(
         prefs[Keys.FEEDBACK_VIBRATE_WHEN_RINGING] = profile.systemFeedback.vibrateWhenRinging
         prefs[Keys.FEEDBACK_HAPTIC_ENABLED] = profile.systemFeedback.hapticFeedbackEnabled
         prefs[Keys.FEEDBACK_TOUCH_SOUNDS] = profile.systemFeedback.touchSoundsEnabled
-        prefs[Keys.FEEDBACK_LOCK_SCREEN_SOUNDS] = profile.systemFeedback.lockScreenSoundsEnabled
     }
 }

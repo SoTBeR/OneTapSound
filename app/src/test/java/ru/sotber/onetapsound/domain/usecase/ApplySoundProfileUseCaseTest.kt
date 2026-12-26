@@ -124,6 +124,23 @@ class ApplySoundProfileUseCaseTest {
     }
 
     @Test
+    fun `applies system and notification before ring to protect ring volume on aliased devices`() {
+        val gateway = RecordingSystemSettingsGateway()
+        val useCase = ApplySoundProfileUseCase(
+            settingsGateway = gateway,
+            permissionChecker = fixedPermissions(dnd = true, writeSettings = true),
+        )
+
+        useCase(SoundProfile(dndMode = DndModeOption.OFF, ringerMode = RingerModeOption.NORMAL))
+
+        val systemIndex = gateway.calls.indexOf("volume:SYSTEM:60")
+        val notificationIndex = gateway.calls.indexOf("volume:NOTIFICATION:80")
+        val ringIndex = gateway.calls.indexOf("volume:RING:90")
+        assertTrue(systemIndex in 0 until notificationIndex)
+        assertTrue(notificationIndex < ringIndex)
+    }
+
+    @Test
     fun `continues applying remaining settings when one call fails`() {
         val gateway = RecordingSystemSettingsGateway(failOnTouchSounds = true)
         val useCase = ApplySoundProfileUseCase(
@@ -136,7 +153,7 @@ class ApplySoundProfileUseCaseTest {
         assertTrue(result is ApplyProfileResult.PartialSuccess)
         val partial = result as ApplyProfileResult.PartialSuccess
         assertEquals(1, partial.failedParametersCount)
-        assertTrue(gateway.calls.contains("lockSounds:false"))
+        assertTrue(gateway.calls.contains("haptic:true"))
     }
 
     @Test
@@ -247,11 +264,6 @@ class ApplySoundProfileUseCaseTest {
         override fun setTouchSoundsEnabled(enabled: Boolean): Boolean {
             calls += "touchSounds:$enabled"
             return !failOnTouchSounds
-        }
-
-        override fun setLockScreenSoundsEnabled(enabled: Boolean): Boolean {
-            calls += "lockSounds:$enabled"
-            return true
         }
 
         override fun captureCurrentSettings(): DeviceSettingsSnapshot =

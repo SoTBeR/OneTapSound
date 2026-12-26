@@ -157,14 +157,6 @@ class SecretSettingsViewModel @Inject constructor(
         }
     }
 
-    fun setLockScreenSoundsEnabled(enabled: Boolean) {
-        updateProfile { profile ->
-            profile.copy(
-                systemFeedback = profile.systemFeedback.copy(lockScreenSoundsEnabled = enabled),
-            )
-        }
-    }
-
     fun setAppTheme(theme: AppTheme) {
         viewModelScope.launch(dispatchers.io) {
             userPreferencesRepository.setAppTheme(theme)

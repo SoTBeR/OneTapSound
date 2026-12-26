@@ -80,7 +80,6 @@ fun SecretSettingsContentView(
     onVibrateWhenRingingChange: (Boolean) -> Unit,
     onHapticFeedbackChange: (Boolean) -> Unit,
     onTouchSoundsChange: (Boolean) -> Unit,
-    onLockScreenSoundsChange: (Boolean) -> Unit,
     onThemeSelect: (AppTheme) -> Unit,
     onButtonLabelChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -223,7 +222,6 @@ fun SecretSettingsContentView(
                     onVibrateWhenRingingChange = onVibrateWhenRingingChange,
                     onHapticFeedbackChange = onHapticFeedbackChange,
                     onTouchSoundsChange = onTouchSoundsChange,
-                    onLockScreenSoundsChange = onLockScreenSoundsChange,
                 )
             }
 
@@ -352,7 +350,6 @@ private fun SecretSettingsContentViewPreview() {
             onVibrateWhenRingingChange = {},
             onHapticFeedbackChange = {},
             onTouchSoundsChange = {},
-            onLockScreenSoundsChange = {},
             onThemeSelect = {},
             onButtonLabelChange = {},
         )
