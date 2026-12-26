@@ -4,11 +4,11 @@
 
 ## Текущий статус (Handoff)
 
-- **Активный этап**: Этап 5 — UI-экраны (`Home`, `SecretSettings`, `AppRoot`, `MainActivity`) — **ожидание иконок**
-- **Активная ветка**: `feat/mvp-core`
-- **Последнее выполненное**: Этапы 1–4 полностью реализованы, компиляция (`compileDebugKotlin`) и все 28 JVM unit-тестов (`testDebugUnitTest`) зелёные без предупреждений
-- **Следующий шаг**: после добавления пользователем 13 векторных иконок `ic_*.xml` в `app/src/main/res/drawable/` реализовать Этап 5 (`Home`, `SecretSettings`, `AppRoot`, `MainActivity`), выполнить `assembleDebug`, `assembleRelease`, `lintDebug` и влить `feat/mvp-core` в `dev`
-- **Блокеры / открытые вопросы**: в `app/src/main/res/drawable/` отсутствуют 13 пользовательских файлов `ic_*.xml` (список ниже)
+- **Активный этап**: MVP v1.0.0 **завершён** (готово к ручному тестированию на OPPO Reno 8T)
+- **Активная ветка**: `dev` (ветка `feat/mvp-core` влита через `--no-ff`)
+- **Последнее выполненное**: скачаны 13 официальных иконок Material Symbols Rounded и 4 веса шрифта Inter v21, реализованы `HomeScreen`, `SecretSettingsScreen`, `AppRoot` (Navigation 3), `MainActivity` (`SplashScreen` + адаптивный Edge-to-Edge), пройдены `testDebugUnitTest`, `assembleDebug`, `assembleRelease` (R8) и `lintDebug` (0 ошибок)
+- **Следующий шаг**: ручная проверка на OPPO Reno 8T (ColorOS, Android 13+); после подтверждения — релиз `dev` → `main` (`v1.0.0`)
+- **Блокеры / открытые вопросы**: нет
 - **Обновлено**: 2026-12-26
 
 ---
@@ -20,8 +20,8 @@
 
 ## Ключевые требования безопасности и оптимизации
 
-- **Безопасность**: отсутствие разрешения `INTERNET`, `allowBackup="false"`, только минимальные права `ACCESS_NOTIFICATION_POLICY` и `WRITE_SETTINGS`, строгая валидация/clamping всех значений, санитизация подписи кнопки, скрытый экран недоступен через внешние Intent.
-- **Оптимизация**: release-оптимизация R8 (`optimization.enable = true`, `isShrinkResources = true`), отсутствие тяжёлых операций на main thread, асинхронный `DataStore`, детерминированные unit-тесты, адаптивное ветвление по `Build.VERSION.SDK_INT`.
+- **Безопасность**: отсутствие разрешения `INTERNET`, `allowBackup="false"`, явный запрет cloud-backup и device-transfer в `data_extraction_rules.xml` / `backup_rules.xml`, `<queries>` только для системных экранов настроек, только минимальные права `ACCESS_NOTIFICATION_POLICY` и `WRITE_SETTINGS`, строгая валидация/clamping всех значений, санитизация подписи кнопки, скрытый экран недоступен через внешние Intent.
+- **Оптимизация**: release-оптимизация R8 (`optimization.enable = true`, `isShrinkResources = true`), отсутствие тяжёлых операций на main thread, асинхронный `DataStore`, локальный шрифт Inter, детерминированные unit-тесты, адаптивное ветвление по `Build.VERSION.SDK_INT`.
 
 ---
 
@@ -58,34 +58,14 @@
 - [x] Реализовать `HomeUiState`/`HomeViewModel` и `SecretSettingsUiState`/`SecretSettingsViewModel`
 - [x] Покрыть ViewModels unit-тестами (`HomeViewModelTest`, `SecretSettingsViewModelTest`)
 
-### Этап 5. Проверка иконок и UI-экраны (`Home`, `SecretSettings`, `AppRoot`, `MainActivity`)
-**Критерий готовности**: все 13 пользовательских иконок добавлены, экраны реализованы, `testDebugUnitTest`, `assembleDebug`, `assembleRelease` и `lintDebug` зелёные.
+### Этап 5. Иконки, шрифт Inter и UI-экраны (`Home`, `SecretSettings`, `AppRoot`, `MainActivity`)
+**Критерий готовности**: все 13 иконок и шрифт Inter добавлены, экраны реализованы, `testDebugUnitTest`, `assembleDebug`, `assembleRelease` и `lintDebug` зелёные.
 
-- [!] Проверить наличие 13 файлов `ic_*.xml` в `app/src/main/res/drawable/` (ожидание добавления пользователем)
-- [ ] Реализовать главный экран (`ui/screens/home/`)
-- [ ] Реализовать скрытый экран настроек (`ui/screens/settings/`)
-- [ ] Реализовать `navigation/AppRoot.kt` и обновить `MainActivity.kt`
-- [ ] Выполнить полную проверку сборки и тестов, влить `feat/mvp-core` в `dev`
-
----
-
-## Необходимые векторные иконки (для добавления пользователем)
-
-Директория: `app/src/main/res/drawable/` (формат Android Vector Drawable, `24dp × 24dp`, цвет `#000000` под `tint`):
-
-- `ic_sound_restore.xml` — основная иконка на главной кнопке (состояние ожидания)
-- `ic_check.xml` — кнопка в состоянии «Готово» + статус выданного разрешения
-- `ic_arrow_back.xml` — кнопка «Назад» в `TopAppBar` скрытого экрана
-- `ic_warning.xml` — индикатор отсутствующего разрешения / частичного применения
-- `ic_volume.xml` — секция «Громкость»
-- `ic_ringer_mode.xml` — секция «Режим звука»
-- `ic_dnd.xml` — секция «Не беспокоить»
-- `ic_display.xml` — секция «Экран и яркость»
-- `ic_vibration.xml` — секция «Вибрация и системные звуки»
-- `ic_appearance.xml` — секция «Оформление и главная кнопка»
-- `ic_download_device.xml` — кнопка «Считать текущие настройки с телефона»
-- `ic_play_test.xml` — кнопка «Проверить профиль сейчас»
-- `ic_reset.xml` — кнопка сброса профиля в `TopAppBar` скрытого экрана
+- [x] Скачать 13 официальных иконок Material Symbols Rounded и 4 начертания шрифта Inter v21
+- [x] Реализовать главный экран (`ui/screens/home/`)
+- [x] Реализовать скрытый экран настроек (`ui/screens/settings/`)
+- [x] Реализовать `navigation/AppRoot.kt` и обновить `MainActivity.kt`
+- [x] Выполнить полную проверку (`testDebugUnitTest`, `assembleDebug`, `assembleRelease`, `lintDebug`) и влить `feat/mvp-core` в `dev`
 
 ---
 
@@ -98,7 +78,7 @@
 | 2026-12-26 | `minSdk = 28` (Android 9+) с адаптивным ветвлением по `Build.VERSION.SDK_INT` | Все нужные AudioManager/DND/Settings.System API и современные библиотеки AndroidX поддерживают API 28; ветвления сохраняют лучший UX на новых версиях |
 | 2026-12-26 | AGP 9.3.3 built-in Kotlin + KSP2 + Hilt 2.61 + Navigation 3 (`1.2.2`) + DataStore (`1.3.0`) | Актуальный стабильный стек без устаревших `kapt`/`kotlin-android` и строковых роутов |
 | 2026-12-26 | `kotlinx-serialization-json:1.9.0` вместо `1.13.0` | `1.13.0` транзитивно тянула `kotlin-stdlib:2.4.10` (метаданные 2.4.0), несовместимую с компилятором Kotlin `2.2.10` |
-| 2026-12-26 | Оффлайн-типографика `FontFamily.SansSerif` без `ui-text-google-fonts` | Приложение работает без разрешения `INTERNET` и без внешних сертификатов Google Play Services; при желании можно подключить локальный `res/font/inter_variable.ttf` |
+| 2026-12-26 | Официальные иконки Material Symbols Rounded и локальный шрифт Inter v21 (`res/font/inter_*.ttf`) | Единый мягкий визуальный стиль, полное соответствие дизайн-системе и 100% оффлайн-работа без разрешения `INTERNET` |
 | 2026-12-26 | Строгий порядок применения: `DND Off` → `RingerMode` → `Volumes` (защита `VIBRATE`/`SILENT`) → `Display/Feedback` → `DND On` | Исключает сброс беззвучного режима и игнорирование громкости на ColorOS |
 | 2026-12-26 | Автоопределение `config_screenBrightnessSettingMaximum` с fallback `255` и порогом `5%` | На OPPO ColorOS максимум яркости бывает `1023`/`2047`/`4095`; порог `5%` не даёт погасить экран |
-| 2026-12-26 | 13 пользовательских иконок через `R.drawable.*` | Соблюдение запрета на генерацию и имитацию иконок кодом |
+| 2026-12-26 | `<queries>` для системных экранов настроек и строгий запрет бэкапа в `data_extraction_rules.xml` / `backup_rules.xml` | Корректный `resolveActivity()` на Android 11+ (включая OPPO ColorOS) и соблюдение `lintDebug` |

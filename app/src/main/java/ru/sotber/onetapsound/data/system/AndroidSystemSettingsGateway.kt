@@ -1,5 +1,6 @@
 package ru.sotber.onetapsound.data.system
 
+import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.content.Context
 import android.content.res.Resources
@@ -58,12 +59,14 @@ class AndroidSystemSettingsGateway @Inject constructor(
         }
     }.getOrDefault(RingerModeOption.NORMAL)
 
+    @SuppressLint("WrongConstant")
     override fun setStreamVolumePercent(stream: AudioStreamType, percent: Int): Boolean =
         runCatching {
             val androidStream = stream.toAndroidStream()
             val minStep = audioManager.getStreamMinVolume(androidStream)
             val maxStep = audioManager.getStreamMaxVolume(androidStream)
             val targetStep = VolumePercentMapper.percentToStep(percent, minStep, maxStep)
+            // 0 = применить громкость тихо, без системного диалога и тестового сигнала.
             audioManager.setStreamVolume(androidStream, targetStep, VOLUME_FLAG_NONE)
             true
         }.getOrDefault(false)
@@ -219,6 +222,7 @@ class AndroidSystemSettingsGateway @Inject constructor(
         return if (maxRaw > minRaw) minRaw to maxRaw else DEFAULT_BRIGHTNESS_MIN to DEFAULT_BRIGHTNESS_MAX
     }
 
+    @SuppressLint("DiscouragedApi")
     private fun readSystemIntegerResource(
         resources: Resources,
         name: String,

@@ -32,7 +32,6 @@
     <string name="settings_permission_write_title">Изменение системных настроек</string>
     <string name="settings_permission_write_desc">Нужно для яркости, таймаута, автоповорота, вибрации и звуков касаний.</string>
     <string name="settings_permission_granted">Выдано</string>
-    <string name="settings_permission_missing">Нужно выдать</string>
     <string name="settings_permission_open_action">Открыть</string>
     <string name="settings_cd_permission_granted">Разрешение выдано</string>
     <string name="settings_cd_permission_missing">Требуется разрешение</string>
@@ -106,7 +105,6 @@
     <string name="settings_appearance_counter">%1$d/%2$d</string>
 
     <!-- Accessibility -->
-    <string name="settings_cd_section_icon">Иконка раздела</string>
     <string name="settings_cd_section_toggle">Включить раздел %1$s</string>
     <string name="settings_cd_warning_icon">Предупреждение</string>
     <string name="settings_cd_dismiss_banner">Скрыть сообщение</string>
