@@ -18,7 +18,19 @@ fun ConfirmAlertDialog(
     @StringRes dismissButtonTextResId: Int,
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
+    isDestructive: Boolean = false,
 ) {
+    val confirmContainerColor = if (isDestructive) {
+        MaterialTheme.colorScheme.error
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
+    val confirmContentColor = if (isDestructive) {
+        MaterialTheme.colorScheme.onError
+    } else {
+        MaterialTheme.colorScheme.onPrimary
+    }
+
     AlertDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         onDismissRequest = onDismiss,
@@ -37,8 +49,8 @@ fun ConfirmAlertDialog(
         confirmButton = {
             DialogActionButton(
                 textResId = confirmButtonTextResId,
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError,
+                containerColor = confirmContainerColor,
+                contentColor = confirmContentColor,
                 onClick = onConfirm,
             )
         },

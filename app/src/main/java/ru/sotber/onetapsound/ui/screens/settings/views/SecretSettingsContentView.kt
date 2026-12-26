@@ -44,7 +44,9 @@ import ru.sotber.onetapsound.ui.screens.settings.SettingsBanner
 import ru.sotber.onetapsound.ui.screens.settings.components.AppearanceSectionCard
 import ru.sotber.onetapsound.ui.screens.settings.components.DisplaySectionCard
 import ru.sotber.onetapsound.ui.screens.settings.components.DndSectionCard
-import ru.sotber.onetapsound.ui.screens.settings.components.PermissionsCard
+import ru.sotber.onetapsound.ui.screens.settings.components.GrantedPermissionsCard
+import ru.sotber.onetapsound.ui.screens.settings.components.MissingPermissionsCard
+import ru.sotber.onetapsound.ui.screens.settings.components.PoweredBySappFooter
 import ru.sotber.onetapsound.ui.screens.settings.components.QuickActionsRow
 import ru.sotber.onetapsound.ui.screens.settings.components.RingerModeSectionCard
 import ru.sotber.onetapsound.ui.screens.settings.components.SystemFeedbackSectionCard
@@ -85,6 +87,12 @@ fun SecretSettingsContentView(
     modifier: Modifier = Modifier,
 ) {
     var isResetDialogExpanded by rememberSaveable { mutableStateOf(false) }
+    var isCaptureDialogExpanded by rememberSaveable { mutableStateOf(false) }
+
+    val hasMissingPermissions = !state.permissions.isDndAccessGranted ||
+        !state.permissions.isWriteSettingsGranted
+    val hasGrantedPermissions = state.permissions.isDndAccessGranted ||
+        state.permissions.isWriteSettingsGranted
 
     if (isResetDialogExpanded) {
         ConfirmAlertDialog(
@@ -92,10 +100,26 @@ fun SecretSettingsContentView(
             textResId = R.string.settings_reset_dialog_text,
             confirmButtonTextResId = R.string.settings_action_confirm_reset,
             dismissButtonTextResId = R.string.settings_action_cancel,
+            isDestructive = true,
             onDismiss = { isResetDialogExpanded = false },
             onConfirm = {
                 isResetDialogExpanded = false
                 onResetProfileConfirm()
+            },
+        )
+    }
+
+    if (isCaptureDialogExpanded) {
+        ConfirmAlertDialog(
+            titleResId = R.string.settings_capture_dialog_title,
+            textResId = R.string.settings_capture_dialog_text,
+            confirmButtonTextResId = R.string.settings_action_confirm_capture,
+            dismissButtonTextResId = R.string.settings_action_cancel,
+            isDestructive = false,
+            onDismiss = { isCaptureDialogExpanded = false },
+            onConfirm = {
+                isCaptureDialogExpanded = false
+                onCaptureCurrentSettings()
             },
         )
     }
@@ -157,17 +181,19 @@ fun SecretSettingsContentView(
                 }
             }
 
-            item(key = "permissions") {
-                PermissionsCard(
-                    permissions = state.permissions,
-                    onOpenDndSettings = onOpenDndSettings,
-                    onOpenWriteSettings = onOpenWriteSettings,
-                )
+            if (hasMissingPermissions) {
+                item(key = "missing_permissions") {
+                    MissingPermissionsCard(
+                        permissions = state.permissions,
+                        onOpenDndSettings = onOpenDndSettings,
+                        onOpenWriteSettings = onOpenWriteSettings,
+                    )
+                }
             }
 
             item(key = "quick_actions") {
                 QuickActionsRow(
-                    onCaptureCurrentClick = onCaptureCurrentSettings,
+                    onCaptureCurrentClick = { isCaptureDialogExpanded = true },
                     onTestProfileClick = onTestApplyProfile,
                 )
             }
@@ -232,6 +258,16 @@ fun SecretSettingsContentView(
                     onThemeSelect = onThemeSelect,
                     onButtonLabelChange = onButtonLabelChange,
                 )
+            }
+
+            if (hasGrantedPermissions) {
+                item(key = "granted_permissions") {
+                    GrantedPermissionsCard(permissions = state.permissions)
+                }
+            }
+
+            item(key = "powered_by_sapp") {
+                PoweredBySappFooter()
             }
         }
     }

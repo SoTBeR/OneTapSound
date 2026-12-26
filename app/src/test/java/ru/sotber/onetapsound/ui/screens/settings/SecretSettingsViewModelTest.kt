@@ -64,6 +64,10 @@ class SecretSettingsViewModelTest {
         assertEquals(ScreenTimeoutOption.MIN_10, state.profile.display.screenTimeout)
         assertEquals(AppTheme.DARK, state.appTheme)
         assertEquals(ButtonLabelSanitizer.MAX_BUTTON_LABEL_LENGTH, state.customButtonLabel.length)
+
+        viewModel.setAppTheme(AppTheme.MONOCHROME)
+        advanceUntilIdle()
+        assertEquals(AppTheme.MONOCHROME, (viewModel.uiState.value as SecretSettingsUiState.Content).appTheme)
     }
 
     @Test

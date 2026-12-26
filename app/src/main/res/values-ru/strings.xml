@@ -5,6 +5,7 @@
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+    <string name="theme_monochrome">Монохром</string>
 
     <!-- Home screen -->
     <string name="home_primary_button_default">Восстановить звук</string>
@@ -24,9 +25,13 @@
     <string name="settings_reset_dialog_text">Все параметры звука, экрана и системного отклика будут возвращены к значениям по умолчанию.</string>
     <string name="settings_action_confirm_reset">Сбросить</string>
     <string name="settings_action_cancel">Отмена</string>
+    <string name="settings_capture_dialog_title">Считать настройки с телефона?</string>
+    <string name="settings_capture_dialog_text">Текущие значения звука, экрана и системного отклика на этом телефоне перезапишут сохранённый профиль.</string>
+    <string name="settings_action_confirm_capture">Считать</string>
 
     <!-- Permissions card -->
-    <string name="settings_permissions_title">Системные разрешения</string>
+    <string name="settings_permissions_missing_title">Требуются разрешения</string>
+    <string name="settings_permissions_granted_title">Полученные разрешения</string>
     <string name="settings_permission_dnd_title">Доступ к «Не беспокоить»</string>
     <string name="settings_permission_dnd_desc">Нужен для режима «Без звука» и переключения «Не беспокоить».</string>
     <string name="settings_permission_write_title">Изменение системных настроек</string>

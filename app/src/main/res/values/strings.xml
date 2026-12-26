@@ -5,6 +5,7 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_monochrome">Monochrome</string>
 
     <!-- Home screen -->
     <string name="home_primary_button_default">Restore sound</string>
@@ -24,9 +25,13 @@
     <string name="settings_reset_dialog_text">All sound, display, and system feedback values will be restored to defaults.</string>
     <string name="settings_action_confirm_reset">Reset</string>
     <string name="settings_action_cancel">Cancel</string>
+    <string name="settings_capture_dialog_title">Read settings from phone?</string>
+    <string name="settings_capture_dialog_text">Current sound, display, and system feedback values from this phone will replace your saved profile.</string>
+    <string name="settings_action_confirm_capture">Read</string>
 
     <!-- Permissions card -->
-    <string name="settings_permissions_title">System permissions</string>
+    <string name="settings_permissions_missing_title">Permissions required</string>
+    <string name="settings_permissions_granted_title">Granted permissions</string>
     <string name="settings_permission_dnd_title">Do Not Disturb access</string>
     <string name="settings_permission_dnd_desc">Required for Silent mode and Do Not Disturb control.</string>
     <string name="settings_permission_write_title">Modify system settings</string>
@@ -102,6 +107,7 @@
     <string name="settings_appearance_button_label">Main button text</string>
     <string name="settings_appearance_button_placeholder">Restore sound</string>
     <string name="settings_appearance_counter">%1$d/%2$d</string>
+    <string name="settings_powered_by_sapp" translatable="false">Powered by SAPP</string>
 
     <!-- Accessibility -->
     <string name="settings_cd_section_toggle">Toggle section %1$s</string>

@@ -65,13 +65,76 @@ private val LightColorScheme = lightColorScheme(
     onErrorContainer = LightOnErrorContainer,
 )
 
+private val MonochromeLightColorScheme = lightColorScheme(
+    primary = MonochromeLightPrimary,
+    onPrimary = MonochromeLightOnPrimary,
+    primaryContainer = MonochromeLightPrimaryContainer,
+    onPrimaryContainer = MonochromeLightOnPrimaryContainer,
+    secondary = MonochromeLightSecondary,
+    onSecondary = MonochromeLightOnSecondary,
+    secondaryContainer = MonochromeLightSecondaryContainer,
+    onSecondaryContainer = MonochromeLightOnSecondaryContainer,
+    tertiary = MonochromeLightTertiary,
+    onTertiary = MonochromeLightOnTertiary,
+    tertiaryContainer = MonochromeLightTertiaryContainer,
+    onTertiaryContainer = MonochromeLightOnTertiaryContainer,
+    background = MonochromeLightBackground,
+    onBackground = MonochromeLightOnBackground,
+    surface = MonochromeLightSurface,
+    onSurface = MonochromeLightOnSurface,
+    surfaceVariant = MonochromeLightSurfaceVariant,
+    onSurfaceVariant = MonochromeLightOnSurfaceVariant,
+    outline = MonochromeLightOutline,
+    outlineVariant = MonochromeLightOutlineVariant,
+    error = MonochromeLightError,
+    onError = MonochromeLightOnError,
+    errorContainer = MonochromeLightErrorContainer,
+    onErrorContainer = MonochromeLightOnErrorContainer,
+)
+
+private val MonochromeDarkColorScheme = darkColorScheme(
+    primary = MonochromeDarkPrimary,
+    onPrimary = MonochromeDarkOnPrimary,
+    primaryContainer = MonochromeDarkPrimaryContainer,
+    onPrimaryContainer = MonochromeDarkOnPrimaryContainer,
+    secondary = MonochromeDarkSecondary,
+    onSecondary = MonochromeDarkOnSecondary,
+    secondaryContainer = MonochromeDarkSecondaryContainer,
+    onSecondaryContainer = MonochromeDarkOnSecondaryContainer,
+    tertiary = MonochromeDarkTertiary,
+    onTertiary = MonochromeDarkOnTertiary,
+    tertiaryContainer = MonochromeDarkTertiaryContainer,
+    onTertiaryContainer = MonochromeDarkOnTertiaryContainer,
+    background = MonochromeDarkBackground,
+    onBackground = MonochromeDarkOnBackground,
+    surface = MonochromeDarkSurface,
+    onSurface = MonochromeDarkOnSurface,
+    surfaceVariant = MonochromeDarkSurfaceVariant,
+    onSurfaceVariant = MonochromeDarkOnSurfaceVariant,
+    outline = MonochromeDarkOutline,
+    outlineVariant = MonochromeDarkOutlineVariant,
+    error = MonochromeDarkError,
+    onError = MonochromeDarkOnError,
+    errorContainer = MonochromeDarkErrorContainer,
+    onErrorContainer = MonochromeDarkOnErrorContainer,
+)
+
 @Composable
 fun OneTapSoundTheme(
     appTheme: AppTheme = AppTheme.SYSTEM,
     content: @Composable () -> Unit,
 ) {
     val useDarkTheme = appTheme.isDark ?: isSystemInDarkTheme()
-    val colorScheme = if (useDarkTheme) DarkColorScheme else LightColorScheme
+    val colorScheme = when (appTheme) {
+        AppTheme.MONOCHROME -> {
+            if (useDarkTheme) MonochromeDarkColorScheme else MonochromeLightColorScheme
+        }
+
+        AppTheme.SYSTEM,
+        AppTheme.LIGHT,
+        AppTheme.DARK,
+        -> if (useDarkTheme) DarkColorScheme else LightColorScheme
+    }
 
     CompositionLocalProvider(
         LocalSpacing provides Spacing(),
