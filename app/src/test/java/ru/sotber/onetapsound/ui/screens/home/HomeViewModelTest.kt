@@ -10,8 +10,10 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -81,20 +83,82 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `emits open secret settings event on ninth tap within five seconds`() = runTest {
-        val gateway = FakeSystemSettingsGateway()
-        val viewModel = createViewModel(gateway = gateway)
+    fun `does not open secret settings when holding nine seconds without prior tap`() = runTest {
+        val viewModel = createViewModel()
         runCurrent()
 
-        repeat(9) { index ->
-            currentClockMs = index * 100L
-            viewModel.onPrimaryButtonClick()
+        viewModel.onPrimaryButtonPressStart()
+        advanceTimeBy(SecretTapDetector.REQUIRED_HOLD_DURATION_MS)
+        runCurrent()
+
+        val emitted = withTimeoutOrNull(50L) {
+            viewModel.navigationEvents.first()
         }
+        assertNull(emitted)
+    }
+
+    @Test
+    fun `does not open secret settings when released before nine seconds after tap`() = runTest {
+        val viewModel = createViewModel()
+        runCurrent()
+
+        currentClockMs = 1_000L
+        viewModel.onPrimaryButtonClick()
+        runCurrent()
+
+        currentClockMs = 2_000L
+        viewModel.onPrimaryButtonPressStart()
+        advanceTimeBy(SecretTapDetector.REQUIRED_HOLD_DURATION_MS - 1L)
+        runCurrent()
+        viewModel.onPrimaryButtonPressEnd()
         advanceUntilIdle()
+
+        val emitted = withTimeoutOrNull(50L) {
+            viewModel.navigationEvents.first()
+        }
+        assertNull(emitted)
+    }
+
+    @Test
+    fun `emits open secret settings after holding nine seconds following initial tap`() = runTest {
+        val viewModel = createViewModel()
+        runCurrent()
+
+        currentClockMs = 1_000L
+        viewModel.onPrimaryButtonClick()
+        runCurrent()
+
+        currentClockMs = 2_200L
+        viewModel.onPrimaryButtonPressStart()
+        advanceTimeBy(SecretTapDetector.REQUIRED_HOLD_DURATION_MS)
+        runCurrent()
 
         val event = viewModel.navigationEvents.first()
         assertEquals(HomeNavigationEvent.OpenSecretSettings, event)
-        assertEquals(HomeFeedbackState.IDLE, (viewModel.uiState.value as HomeUiState.Ready).feedbackState)
+        assertEquals(
+            HomeFeedbackState.IDLE,
+            (viewModel.uiState.value as HomeUiState.Ready).feedbackState,
+        )
+    }
+
+    @Test
+    fun `does not open secret settings when hold starts after window expires`() = runTest {
+        val viewModel = createViewModel()
+        runCurrent()
+
+        currentClockMs = 1_000L
+        viewModel.onPrimaryButtonClick()
+        runCurrent()
+
+        currentClockMs = 1_000L + SecretTapDetector.HOLD_START_WINDOW_MS + 100L
+        viewModel.onPrimaryButtonPressStart()
+        advanceTimeBy(SecretTapDetector.REQUIRED_HOLD_DURATION_MS)
+        runCurrent()
+
+        val emitted = withTimeoutOrNull(50L) {
+            viewModel.navigationEvents.first()
+        }
+        assertNull(emitted)
     }
 
     @Test

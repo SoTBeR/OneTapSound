@@ -9,7 +9,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,16 +24,21 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -56,10 +64,15 @@ fun PrimaryActionButton(
     label: String,
     feedbackState: HomeFeedbackState,
     onClick: () -> Unit,
+    onPressStart: () -> Unit,
+    onPressEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    val currentOnClick by rememberUpdatedState(onClick)
+    val currentOnPressStart by rememberUpdatedState(onPressStart)
+    val currentOnPressEnd by rememberUpdatedState(onPressEnd)
 
     val scale by animateFloatAsState(
         targetValue = if (isPressed) PRESSED_SCALE else DEFAULT_SCALE,
@@ -125,18 +138,47 @@ fun PrimaryActionButton(
     }
 
     Surface(
-        onClick = onClick,
         shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
         shadowElevation = PRIMARY_BUTTON_ELEVATION,
-        interactionSource = interactionSource,
         modifier = modifier
             .size(PRIMARY_BUTTON_SIZE)
             .scale(scale)
+            .clip(CircleShape)
+            .indication(interactionSource = interactionSource, indication = ripple())
             .semantics {
                 role = Role.Button
                 contentDescription = accessibilityText
+                onClick {
+                    currentOnClick()
+                    true
+                }
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onPress = { offset ->
+                        val press = PressInteraction.Press(offset)
+                        interactionSource.tryEmit(press)
+                        currentOnPressStart()
+                        val released = tryAwaitRelease()
+                        currentOnPressEnd()
+                        interactionSource.tryEmit(
+                            if (released) {
+                                PressInteraction.Release(press)
+                            } else {
+                                PressInteraction.Cancel(press)
+                            },
+                        )
+                    },
+                    onLongPress = {
+                        // Поглощаем стандартный ~400 мс long-press, чтобы после длинного
+                        // удержания при отпускании не срабатывал обычный onTap.
+                    },
+                    onTap = {
+                        currentOnClick()
+                    },
+                )
             },
     ) {
         Column(
@@ -183,6 +225,8 @@ private fun PrimaryActionButtonIdlePreview() {
             label = "Восстановить звук",
             feedbackState = HomeFeedbackState.IDLE,
             onClick = {},
+            onPressStart = {},
+            onPressEnd = {},
             modifier = Modifier.padding(MaterialThemeSpacing.large),
         )
     }
@@ -196,6 +240,8 @@ private fun PrimaryActionButtonAppliedPreview() {
             label = "Восстановить звук",
             feedbackState = HomeFeedbackState.APPLIED,
             onClick = {},
+            onPressStart = {},
+            onPressEnd = {},
             modifier = Modifier.padding(MaterialThemeSpacing.large),
         )
     }

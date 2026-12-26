@@ -4,41 +4,39 @@ import javax.inject.Inject
 
 /**
  * Потокобезопасный детектор скрытого жеста открытия настроек:
- * 9 нажатий в пределах скользящего окна 5 секунд.
+ * короткое нажатие, после которого нужно начать удержание в пределах 3 секунд
+ * и непрерывно удерживать кнопку 9 секунд.
  */
 class SecretTapDetector @Inject constructor(
     private val clockMs: () -> Long,
 ) {
-    private val tapTimestampsMs = ArrayDeque<Long>(REQUIRED_TAP_COUNT)
+    private var lastTapTimestampMs: Long = NO_TAP_TIMESTAMP
     private val lock = Any()
 
-    fun registerTap(): Boolean = synchronized(lock) {
+    fun registerTap() = synchronized(lock) {
+        lastTapTimestampMs = clockMs()
+    }
+
+    fun tryStartSecretHold(): Boolean = synchronized(lock) {
+        val tapTimestampMs = lastTapTimestampMs
+        lastTapTimestampMs = NO_TAP_TIMESTAMP
+
+        if (tapTimestampMs == NO_TAP_TIMESTAMP) return@synchronized false
+
         val nowMs = clockMs()
-        val lastTimestampMs = tapTimestampsMs.lastOrNull()
-        // Если часы сдвинулись назад, сбрасываем историю, чтобы не ломать окно.
-        if (lastTimestampMs != null && nowMs < lastTimestampMs) {
-            tapTimestampsMs.clear()
-        }
+        // Если часы сдвинулись назад, отклоняем жест, чтобы не допустить ложного открытия.
+        if (nowMs < tapTimestampMs) return@synchronized false
 
-        val windowStartMs = nowMs - WINDOW_DURATION_MS
-        while (tapTimestampsMs.isNotEmpty() && tapTimestampsMs.first() < windowStartMs) {
-            tapTimestampsMs.removeFirst()
-        }
-
-        tapTimestampsMs.addLast(nowMs)
-        if (tapTimestampsMs.size >= REQUIRED_TAP_COUNT) {
-            tapTimestampsMs.clear()
-            return@synchronized true
-        }
-        false
+        nowMs - tapTimestampMs <= HOLD_START_WINDOW_MS
     }
 
     fun reset() = synchronized(lock) {
-        tapTimestampsMs.clear()
+        lastTapTimestampMs = NO_TAP_TIMESTAMP
     }
 
     companion object {
-        const val REQUIRED_TAP_COUNT = 9
-        const val WINDOW_DURATION_MS = 5_000L
+        const val HOLD_START_WINDOW_MS = 3_000L
+        const val REQUIRED_HOLD_DURATION_MS = 9_000L
+        private const val NO_TAP_TIMESTAMP = -1L
     }
 }

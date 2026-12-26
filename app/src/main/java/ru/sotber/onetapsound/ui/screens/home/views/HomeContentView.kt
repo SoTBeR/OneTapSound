@@ -36,6 +36,8 @@ fun HomeContentView(
     customButtonLabel: String,
     feedbackState: HomeFeedbackState,
     onPrimaryButtonClick: () -> Unit,
+    onPrimaryButtonPressStart: () -> Unit,
+    onPrimaryButtonPressEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val buttonLabel = customButtonLabel.ifEmpty {
@@ -58,6 +60,8 @@ fun HomeContentView(
             label = buttonLabel,
             feedbackState = feedbackState,
             onClick = onPrimaryButtonClick,
+            onPressStart = onPrimaryButtonPressStart,
+            onPressEnd = onPrimaryButtonPressEnd,
         )
 
         Box(
@@ -112,6 +116,8 @@ private fun HomeContentViewPreview() {
             customButtonLabel = "",
             feedbackState = HomeFeedbackState.APPLIED,
             onPrimaryButtonClick = {},
+            onPrimaryButtonPressStart = {},
+            onPrimaryButtonPressEnd = {},
         )
     }
 }

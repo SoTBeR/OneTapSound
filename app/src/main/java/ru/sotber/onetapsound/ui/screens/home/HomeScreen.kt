@@ -21,7 +21,10 @@ fun HomeScreen(
     LaunchedEffect(viewModel) {
         viewModel.navigationEvents.collect { event ->
             when (event) {
-                HomeNavigationEvent.OpenSecretSettings -> onOpenSecretSettings()
+                HomeNavigationEvent.OpenSecretSettings -> {
+                    PlatformHaptics.performConfirm(view)
+                    onOpenSecretSettings()
+                }
             }
         }
     }
@@ -48,6 +51,8 @@ fun HomeScreen(
                 PlatformHaptics.performTap(view)
                 viewModel.onPrimaryButtonClick()
             },
+            onPrimaryButtonPressStart = viewModel::onPrimaryButtonPressStart,
+            onPrimaryButtonPressEnd = viewModel::onPrimaryButtonPressEnd,
         )
     }
 }

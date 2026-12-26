@@ -7,70 +7,48 @@ import org.junit.Test
 class SecretTapDetectorTest {
 
     @Test
-    fun `does not trigger on eight taps within window`() {
+    fun `does not allow secret hold without prior tap`() {
+        val detector = SecretTapDetector(clockMs = { 1_000L })
+
+        assertFalse(detector.tryStartSecretHold())
+    }
+
+    @Test
+    fun `allows secret hold within window boundary and consumes tap`() {
         var nowMs = 1_000L
         val detector = SecretTapDetector(clockMs = { nowMs })
 
-        repeat(8) { index ->
-            nowMs = 1_000L + index * 200L
-            assertFalse(detector.registerTap())
-        }
+        detector.registerTap()
+        nowMs = 1_000L + SecretTapDetector.HOLD_START_WINDOW_MS
+
+        assertTrue(detector.tryStartSecretHold())
+        // Повторный старт удержания без нового короткого тапа запрещён.
+        assertFalse(detector.tryStartSecretHold())
+
+        detector.registerTap()
+        nowMs += 500L
+        assertTrue(detector.tryStartSecretHold())
     }
 
     @Test
-    fun `triggers on ninth tap at exact window boundary and resets`() {
-        var nowMs = 0L
+    fun `rejects secret hold after window expires`() {
+        var nowMs = 1_000L
         val detector = SecretTapDetector(clockMs = { nowMs })
 
-        repeat(8) {
-            assertFalse(detector.registerTap())
-            nowMs += 625L
-        }
-        assertTrue(nowMs == 5_000L)
-        assertTrue(detector.registerTap())
+        detector.registerTap()
+        nowMs = 1_000L + SecretTapDetector.HOLD_START_WINDOW_MS + 1L
 
-        // После срабатывания серия должна начинаться заново.
-        repeat(8) {
-            nowMs += 100L
-            assertFalse(detector.registerTap())
-        }
-        nowMs += 100L
-        assertTrue(detector.registerTap())
+        assertFalse(detector.tryStartSecretHold())
     }
 
     @Test
-    fun `drops oldest tap outside five second window`() {
-        var nowMs = 0L
-        val detector = SecretTapDetector(clockMs = { nowMs })
-
-        // 1-е нажатие в 0 мс, 2..8 в 1000..1600 мс.
-        assertFalse(detector.registerTap())
-        for (i in 0 until 7) {
-            nowMs = 1_000L + i * 100L
-            assertFalse(detector.registerTap())
-        }
-
-        // 9-е нажатие в 5001 мс: 1-е выпало из окна.
-        nowMs = 5_001L
-        assertFalse(detector.registerTap())
-
-        // 10-е нажатие в 5100 мс: в окне [100..5100] уже 9 нажатий.
-        nowMs = 5_100L
-        assertTrue(detector.registerTap())
-    }
-
-    @Test
-    fun `resets history when clock moves backwards`() {
+    fun `rejects secret hold when clock moves backwards`() {
         var nowMs = 10_000L
         val detector = SecretTapDetector(clockMs = { nowMs })
 
-        repeat(8) {
-            nowMs += 100L
-            assertFalse(detector.registerTap())
-        }
+        detector.registerTap()
+        nowMs = 9_500L
 
-        // Сдвиг часов назад не должен вызывать ложное срабатывание.
-        nowMs = 5_000L
-        assertFalse(detector.registerTap())
+        assertFalse(detector.tryStartSecretHold())
     }
 }
