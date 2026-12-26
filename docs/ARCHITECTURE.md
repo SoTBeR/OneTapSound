@@ -9,7 +9,7 @@ For agent rules and constraints, see `AGENTS.md`. For project progress and ADRs,
 ## 1. System Overview & Product Boundaries
 
 - **Application ID / Namespace**: `ru.sotber.onetapsound`
-- **Version**: managed in `app/build.gradle.kts` (`versionCode = 1`, `versionName = "1.0.0"`), exposed at compile time via `BuildConfig`
+- **Version**: managed in `app/build.gradle.kts` (`versionCode = 2`, `versionName = "1.0.1"`), exposed at compile time via `BuildConfig`
 - **Supported Android APIs**: `minSdk = 28` (Android 9 Pie) through `compileSdk = 37` / `targetSdk = 37`
 - **Primary Target Device**: OPPO Reno 8T (ColorOS, Android 13+)
 - **Core Purpose**: restore a preconfigured phone sound, display, and system feedback profile with a single tap on a minimalist home screen, protecting elderly or non-technical users from accidental changes.
@@ -152,7 +152,7 @@ Result mapping (`ApplyTracker.toResult()`):
   - `HomeScreen`: single large circular `PrimaryActionButton` (`236.dp`), no menus, no hints revealing hidden settings.
   - `SecretSettingsScreen`: `LazyColumn` with status banner, `MissingPermissionsCard` (top, only shown if any permission is missing), `QuickActionsRow`, collapsible/toggleable profile cards (Volume, Ringer, DND, Display, System Feedback, Appearance), `GrantedPermissionsCard` (bottom, only shown if any permission is granted), and `PoweredBySappFooter`.
 - **Confirmation Dialogs**: `ConfirmAlertDialog` guards both destructive profile reset (`isDestructive = true`) and reading settings from the phone (`isDestructive = false`).
-- **Footer & Version Display**: `PoweredBySappFooter` renders localized `settings_app_version` from `BuildConfig.VERSION_NAME` / `BuildConfig.VERSION_CODE` above an isolated private `MetallicSappLabel()` composable so the infinite diagonal metallic sheen animation (`3400 ms` cycle, bottom-left to top-right) does not recompose the version label.
+- **Footer & Version Display**: `PoweredBySappFooter` renders localized `settings_app_version` from `BuildConfig.VERSION_NAME` above an isolated private `MetallicSappLabel()` composable so the infinite diagonal metallic sheen animation (`3400 ms` cycle, bottom-left to top-right) does not recompose the version label.
 - **Themes**: `SYSTEM`, `LIGHT`, `DARK`, and `MONOCHROME` (achromatic light/dark palettes in `Color.kt`).
 - **Adaptive Icon**: exact vector layers in `ic_launcher_background.xml` and `ic_launcher_foreground.xml` (`<monochrome>` intentionally omitted so the multi-layer colored mark does not collapse into a solid shape on Android 13); clean GitHub-safe SVG stored at `docs/assets/app-icon.svg`.
 - **Localization**: complete English (`values/strings.xml`) and Russian (`values-ru/strings.xml`) string tables.

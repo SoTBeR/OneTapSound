@@ -9,7 +9,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,7 +44,6 @@ private const val HIGHLIGHT_ALPHA_LIGHT = 0.92f
 private const val SHEEN_BAND_WIDTH_RATIO = 0.45f
 private val FOOTER_LETTER_SPACING = 1.2.sp
 private const val PREVIEW_VERSION_NAME = "1.0.0"
-private const val PREVIEW_VERSION_CODE = 1
 
 /**
  * Футер настроек: версия приложения над подписью "Powered by SAPP"
@@ -54,21 +52,17 @@ private const val PREVIEW_VERSION_CODE = 1
 @Composable
 fun PoweredBySappFooter(
     versionName: String,
-    versionCode: Int,
     modifier: Modifier = Modifier,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(MaterialThemeSpacing.extraSmall),
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = MaterialThemeSpacing.small),
+        verticalArrangement = Arrangement.spacedBy(MaterialThemeSpacing.medium),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Text(
             text = stringResource(
                 R.string.settings_app_version,
                 versionName,
-                versionCode,
             ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -146,10 +140,7 @@ private fun MetallicSappLabel() {
 @Composable
 private fun PoweredBySappFooterLightPreview() {
     OneTapSoundTheme(appTheme = AppTheme.LIGHT) {
-        PoweredBySappFooter(
-            versionName = PREVIEW_VERSION_NAME,
-            versionCode = PREVIEW_VERSION_CODE,
-        )
+        PoweredBySappFooter(versionName = PREVIEW_VERSION_NAME)
     }
 }
 
@@ -157,10 +148,7 @@ private fun PoweredBySappFooterLightPreview() {
 @Composable
 private fun PoweredBySappFooterDarkPreview() {
     OneTapSoundTheme(appTheme = AppTheme.DARK) {
-        PoweredBySappFooter(
-            versionName = PREVIEW_VERSION_NAME,
-            versionCode = PREVIEW_VERSION_CODE,
-        )
+        PoweredBySappFooter(versionName = PREVIEW_VERSION_NAME)
     }
 }
 
@@ -168,9 +156,6 @@ private fun PoweredBySappFooterDarkPreview() {
 @Composable
 private fun PoweredBySappFooterMonochromePreview() {
     OneTapSoundTheme(appTheme = AppTheme.MONOCHROME) {
-        PoweredBySappFooter(
-            versionName = PREVIEW_VERSION_NAME,
-            versionCode = PREVIEW_VERSION_CODE,
-        )
+        PoweredBySappFooter(versionName = PREVIEW_VERSION_NAME)
     }
 }

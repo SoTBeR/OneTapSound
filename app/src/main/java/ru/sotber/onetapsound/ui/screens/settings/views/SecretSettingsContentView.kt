@@ -1,6 +1,5 @@
 package ru.sotber.onetapsound.ui.screens.settings.views
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -165,20 +164,19 @@ fun SecretSettingsContentView(
             contentPadding = PaddingValues(
                 start = MaterialThemeSpacing.medium,
                 end = MaterialThemeSpacing.medium,
-                top = innerPadding.calculateTopPadding() + MaterialThemeSpacing.small,
-                bottom = innerPadding.calculateBottomPadding() + MaterialThemeSpacing.large,
+                top = innerPadding.calculateTopPadding() + MaterialThemeSpacing.medium,
+                bottom = innerPadding.calculateBottomPadding() + MaterialThemeSpacing.medium,
             ),
             verticalArrangement = Arrangement.spacedBy(MaterialThemeSpacing.medium),
             modifier = Modifier.fillMaxSize(),
         ) {
-            item(key = "banner") {
-                AnimatedVisibility(visible = state.banner != null) {
-                    state.banner?.let { banner ->
-                        StatusBannerCard(
-                            banner = banner,
-                            onDismiss = onDismissBanner,
-                        )
-                    }
+            state.banner?.let { banner ->
+                item(key = "banner") {
+                    StatusBannerCard(
+                        banner = banner,
+                        onDismiss = onDismissBanner,
+                        modifier = Modifier.animateItem(),
+                    )
                 }
             }
 
@@ -270,7 +268,6 @@ fun SecretSettingsContentView(
             item(key = "powered_by_sapp") {
                 PoweredBySappFooter(
                     versionName = BuildConfig.VERSION_NAME,
-                    versionCode = BuildConfig.VERSION_CODE,
                 )
             }
         }
@@ -281,6 +278,7 @@ fun SecretSettingsContentView(
 private fun StatusBannerCard(
     banner: SettingsBanner,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val isPositive = banner is SettingsBanner.CapturedCurrentSettings ||
         banner is SettingsBanner.TestSuccess ||
@@ -328,7 +326,7 @@ private fun StatusBannerCard(
         shape = MaterialTheme.shapes.medium,
         color = containerColor,
         contentColor = contentColor,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onDismiss),
     ) {

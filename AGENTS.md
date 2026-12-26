@@ -67,7 +67,7 @@ When resolving trade-offs, strictly follow this order (top to bottom):
 - **Vibrate-when-ringing**: read `vibrate_when_ringing` before `ring_vibration_intensity`; on Android 13+ write both keys for OEM compatibility.
 - **Secret settings gesture** (`SecretTapDetector` + `HomeViewModel` + `PrimaryActionButton`): short tap followed within `HOLD_START_WINDOW_MS = 3_000L` by a continuous `REQUIRED_HOLD_DURATION_MS = 9_000L` hold; `onLongPress` absorbs the tap event so releasing never triggers a second apply.
 - **Home debounce & feedback**: rapid taps are debounced by `APPLY_DEBOUNCE_MS = 350L`; status resets after `FEEDBACK_DISPLAY_DURATION_MS = 2_500L`.
-- **Settings footer performance**: `PoweredBySappFooter` displays `BuildConfig.VERSION_NAME` / `BuildConfig.VERSION_CODE` above an isolated `MetallicSappLabel()` so the infinite sheen animation never recomposes the version label.
+- **Settings footer performance**: `PoweredBySappFooter` displays `BuildConfig.VERSION_NAME` above an isolated `MetallicSappLabel()` so the infinite sheen animation never recomposes the version label.
 
 ## Verification Commands
 

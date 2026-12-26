@@ -1,18 +1,16 @@
-<p align="center">
+<div align="center">
   <img src="docs/assets/app-icon.svg" width="128" height="128" alt="OneTapSound" />
-</p>
-
-# OneTapSound
-
-**English** | [Русский](README.ru.md)
-
-[![CI](https://github.com/SoTBeR/OneTapSound/actions/workflows/ci.yml/badge.svg)](https://github.com/SoTBeR/OneTapSound/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/SoTBeR/OneTapSound)](https://github.com/SoTBeR/OneTapSound/releases)
-![Android](https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
-
-A minimalist Android utility that restores a preconfigured phone sound, display, and system feedback profile with a **single tap**.
+  <h1>OneTapSound</h1>
+  <p><strong>English</strong> | <a href="README.ru.md">Русский</a></p>
+  <p>
+    <a href="https://github.com/SoTBeR/OneTapSound/actions/workflows/ci.yml"><img src="https://github.com/SoTBeR/OneTapSound/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/SoTBeR/OneTapSound/releases"><img src="https://img.shields.io/github/v/release/SoTBeR/OneTapSound" alt="Latest Release" /></a>
+    <img src="https://img.shields.io/badge/Android-9%2B%20(API%2028)-3DDC84?logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
+    <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  </p>
+  <p>A minimalist Android utility that restores a preconfigured phone sound, display, and system feedback profile with a <strong>single tap</strong>.</p>
+</div>
 
 ## Overview
 
@@ -107,7 +105,3 @@ Environment variables `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `AND
 - **[`.github/workflows/ci.yml`](.github/workflows/ci.yml)** (on push/PR to `main` and `dev`): Gitleaks secret scan → unit tests → Android Lint → Debug & Release builds → uploads test/lint reports and R8 `mapping.txt`.
 - **[`.github/workflows/release.yml`](.github/workflows/release.yml)** (on push of SemVer tags `v*.*.*`): verifies the tag format and that the commit belongs to `main` → secret scan → tests & lint → optional signing from GitHub Secrets (`SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`) with guaranteed keystore cleanup → publishes GitHub Release with APK, R8 `mapping.txt`, and `SHA256SUMS.txt`.
 - **[`.github/dependabot.yml`](.github/dependabot.yml)**: weekly updates for Gradle dependencies and GitHub Actions.
-
----
-
-<p align="center">Powered by SAPP</p>
